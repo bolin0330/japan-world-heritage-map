@@ -1,0 +1,22 @@
+:root {
+  --map-sea: #e6eff3;
+  --map-land: #fbfaf5;
+  --map-border: #9aa8a3;
+  --map-border-width: 0.75px;
+
+  --marker-fill: #c8402f;
+  --marker-stroke: #ffffff;
+  --marker-stroke-width: 2px;
+  --marker-radius: 7px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --map-sea: #16222a;
+    --map-land: #34444b;
+    --map-border: #6f838a;
+
+    --marker-fill: #f0705c;
+    --marker-stroke: #16222a;
+  }
+}

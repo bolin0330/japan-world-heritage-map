@@ -1,9 +1,15 @@
 <script setup lang="ts">
-import TheWelcome from '../components/TheWelcome.vue'
+import JapanMap from '@/components/JapanMap.vue'
 </script>
 
 <template>
   <main>
-    <TheWelcome />
+    <JapanMap />
   </main>
 </template>
+
+<style scoped>
+main {
+  height: 100dvh;
+}
+</style>
