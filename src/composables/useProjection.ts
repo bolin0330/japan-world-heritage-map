@@ -1,7 +1,8 @@
 import { computed, type Ref } from 'vue'
-import { geoBounds, geoMercator, geoPath } from 'd3-geo'
+import { geoBounds, geoMercator, geoPath, type GeoProjection } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
+import ogasawaraJson from '@/assets/geo/ogasawara-islands.json'
 import prefecturesJson from '@/assets/geo/japan-prefectures.json'
 
 export interface Size {
@@ -9,25 +10,62 @@ export interface Size {
   height: number
 }
 
-/** 整塊位於此緯度以南的島嶼（奄美、沖繩、小笠原）不畫在主地圖，留給 Phase 2 的插圖框。 */
+export interface Rect extends Size {
+  x: number
+  y: number
+}
+
+export type InsetRegion = 'ryukyu' | 'ogasawara'
+export type Region = 'main' | InsetRegion
+
+type RegionFeatures = GeoJSON.FeatureCollection<GeoJSON.MultiPolygon, { name: string }>
+
+/** 整塊位於此緯度以南的島嶼（奄美、沖繩、小笠原）不畫在主地圖，改畫在插圖框。 */
 const MAIN_REGION_MIN_LATITUDE = 30
+/** 南方島嶼中，此經度以西屬於琉球，以東屬於小笠原。 */
+const RYUKYU_MAX_LONGITUDE = 136
+
 const PADDING_RATIO = 0.04
+
+/** 插圖框的版面設定，單位是 px。 */
+const INSET_MARGIN = 16
+const INSET_PADDING = 12
+const INSET_MIN_HEIGHT = 110
+const INSET_MAX_HEIGHT = 180
+const INSET_ASPECT_RATIO: Record<InsetRegion, number> = { ryukyu: 1.25, ogasawara: 0.65 }
 
 // 地圖資料的來源與必須標示的出處：見 README.md 的「Map data」
 const topology = prefecturesJson as unknown as Topology<{
   prefectures: GeometryCollection<{ N03_001: string }>
 }>
 
-const mainRegion = extractMainRegion()
+const regionFeatures: Record<Region, RegionFeatures> = {
+  main: extractRegion((_, north) => north >= MAIN_REGION_MIN_LATITUDE),
+  ryukyu: extractRegion(
+    (west, north) => north < MAIN_REGION_MIN_LATITUDE && west < RYUKYU_MAX_LONGITUDE,
+  ),
+  // 父島、母島在全國版資料中只剩幾個頂點，所以另外使用精度較高的資料。
+  ogasawara: {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: ogasawaraJson.properties.N03_001 },
+        geometry: ogasawaraJson.geometry as GeoJSON.MultiPolygon,
+      },
+    ],
+  },
+}
 
-function extractMainRegion(): GeoJSON.FeatureCollection<GeoJSON.MultiPolygon, { name: string }> {
+/** 取出符合條件的島嶼，條件依每塊多邊形的最西經度與最北緯度判斷。 */
+function extractRegion(includes: (west: number, north: number) => boolean): RegionFeatures {
   const features = feature(topology, topology.objects.prefectures).features.flatMap(
     (prefecture) => {
       const geometry = prefecture.geometry as GeoJSON.Polygon | GeoJSON.MultiPolygon
       const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
       const coordinates = polygons.filter((polygon) => {
-        const [, [, north]] = geoBounds({ type: 'Polygon', coordinates: polygon })
-        return north >= MAIN_REGION_MIN_LATITUDE
+        const [[west], [, north]] = geoBounds({ type: 'Polygon', coordinates: polygon })
+        return includes(west, north)
       })
       if (coordinates.length === 0) return []
       return [
@@ -42,31 +80,84 @@ function extractMainRegion(): GeoJSON.FeatureCollection<GeoJSON.MultiPolygon, { 
   return { type: 'FeatureCollection', features }
 }
 
+function fitRegion(region: Region, rect: Rect, padding: number): GeoProjection {
+  const left = rect.x + padding
+  const top = rect.y + padding
+  return geoMercator().fitExtent(
+    [
+      [left, top],
+      [
+        Math.max(rect.x + rect.width - padding, left + 1),
+        Math.max(rect.y + rect.height - padding, top + 1),
+      ],
+    ],
+    regionFeatures[region],
+  )
+}
+
+function layoutInsets({ width, height }: Size): Record<InsetRegion, Rect> {
+  const insetHeight = Math.min(
+    INSET_MAX_HEIGHT,
+    Math.max(INSET_MIN_HEIGHT, Math.min(width * 0.36, height * 0.24)),
+  )
+  const y = height - INSET_MARGIN - insetHeight
+  const ryukyuWidth = insetHeight * INSET_ASPECT_RATIO.ryukyu
+  const ogasawaraWidth = insetHeight * INSET_ASPECT_RATIO.ogasawara
+  return {
+    ryukyu: { x: INSET_MARGIN, y, width: ryukyuWidth, height: insetHeight },
+    ogasawara: {
+      x: width - INSET_MARGIN - ogasawaraWidth,
+      y,
+      width: ogasawaraWidth,
+      height: insetHeight,
+    },
+  }
+}
+
+/** 主地圖優先使用整個畫面；若九州會被左下的琉球框擋住，就改用框上方的空間。 */
+function fitMain(size: Size, ryukyuRect: Rect): GeoProjection {
+  const padding = Math.min(size.width, size.height) * PADDING_RATIO
+  const full = fitRegion('main', { x: 0, y: 0, ...size }, padding)
+  const [[left], [, bottom]] = geoPath(full).bounds(regionFeatures.main)
+  const isCovered = left < ryukyuRect.x + ryukyuRect.width && bottom > ryukyuRect.y
+  if (!isCovered) return full
+  return fitRegion('main', { x: 0, y: 0, width: size.width, height: ryukyuRect.y }, padding)
+}
+
+function toPaths(region: Region, projection: GeoProjection) {
+  const path = geoPath(projection)
+  return regionFeatures[region].features.map((prefecture) => ({
+    name: prefecture.properties.name,
+    d: path(prefecture) ?? '',
+  }))
+}
+
 /** 唯一負責把經緯度換算成 SVG 座標的地方。 */
 export function useProjection(size: Ref<Size>) {
-  const projection = computed(() => {
-    const { width, height } = size.value
-    const padding = Math.min(width, height) * PADDING_RATIO
-    return geoMercator().fitExtent(
-      [
-        [padding, padding],
-        [Math.max(width - padding, padding + 1), Math.max(height - padding, padding + 1)],
-      ],
-      mainRegion,
-    )
-  })
+  const insetRects = computed(() => layoutInsets(size.value))
 
-  const prefecturePaths = computed(() => {
-    const path = geoPath(projection.value)
-    return mainRegion.features.map((prefecture) => ({
-      name: prefecture.properties.name,
-      d: path(prefecture) ?? '',
-    }))
-  })
+  const mainProjection = computed(() => fitMain(size.value, insetRects.value.ryukyu))
 
-  function project(lng: number, lat: number): [number, number] {
-    return projection.value([lng, lat]) ?? [NaN, NaN]
+  const projections = computed<Record<Region, GeoProjection>>(() => ({
+    main: mainProjection.value,
+    ryukyu: fitRegion('ryukyu', insetRects.value.ryukyu, INSET_PADDING),
+    ogasawara: fitRegion('ogasawara', insetRects.value.ogasawara, INSET_PADDING),
+  }))
+
+  const mainPaths = computed(() => toPaths('main', projections.value.main))
+
+  const insets = computed(() =>
+    (['ryukyu', 'ogasawara'] as const).map((region) => ({
+      region,
+      rect: insetRects.value[region],
+      paths: toPaths(region, projections.value[region]),
+    })),
+  )
+
+  /** 依 region 使用對應的投影；main 的結果尚未套用縮放。 */
+  function project(region: Region, lng: number, lat: number): [number, number] {
+    return projections.value[region]([lng, lat]) ?? [NaN, NaN]
   }
 
-  return { projection, prefecturePaths, project }
+  return { mainProjection, mainPaths, insets, project }
 }

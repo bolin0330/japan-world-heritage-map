@@ -49,6 +49,9 @@ export function useMapZoom(
     if (previousSize.width === 0 || previousSize.height === 0) return
 
     const current = transform.value
+    // 還沒縮放或拖曳過，直接使用新投影的預設位置。
+    if (current.k === 1 && current.x === 0 && current.y === 0) return
+
     const center = previous.invert?.(
       current.invert([previousSize.width / 2, previousSize.height / 2]),
     )
