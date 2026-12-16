@@ -1,0 +1,12 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 沒有列出的集合一律拒絕讀寫
+    match /heritages/{heritageId} {
+      allow read: if true;
+      // 換成你在 Firebase Authentication 的 User UID
+      allow write: if request.auth != null && request.auth.uid == 'pHU4Mh2COPh4gktShBBUJryBGey1';
+    }
+  }
+}

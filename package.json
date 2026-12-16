@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test:unit": "vitest",
     "build-only": "vite build",
+    "seed": "node --env-file=.env.local scripts/seed-firestore.ts",
     "type-check": "vue-tsc --build",
     "lint": "run-s \"lint:*\"",
     "lint:oxlint": "oxlint . --fix",
@@ -17,6 +18,7 @@
   },
   "dependencies": {
     "d3-geo": "^3.1.2",
+    "d3-selection": "^3.0.1",
     "d3-zoom": "^3.0.1",
     "firebase": "^13.5.0",
     "pinia": "^4.1.0",
@@ -28,6 +30,7 @@
   "devDependencies": {
     "@tsconfig/node26": "^26.0.2",
     "@types/d3-geo": "^3.1.1",
+    "@types/d3-selection": "^3.0.14",
     "@types/d3-zoom": "^3.0.9",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.11",

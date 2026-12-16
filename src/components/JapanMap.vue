@@ -2,31 +2,14 @@
 import { computed, ref } from 'vue'
 import HeritageMarker from './HeritageMarker.vue'
 import { useElementSize } from '@/composables/useElementSize'
+import { useHeritages } from '@/composables/useHeritages'
 import { useMapZoom } from '@/composables/useMapZoom'
-import { useProjection, type Region } from '@/composables/useProjection'
-
-// Phase 1 暫時用的測試點，Phase 3 會改用 Firestore 的資料取代。
-const testPoints: { id: string; name: string; region: Region; lng: number; lat: number }[] = [
-  // 來源：https://en.wikipedia.org/wiki/Shiretoko_National_Park
-  // 已目視核對：https://whc.unesco.org/en/list/1193
-  { id: 'shiretoko', name: '知床', region: 'main', lng: 145.183333, lat: 44.1 },
-  // 來源：https://www.wikidata.org/wiki/Q874027
-  // 已目視核對：https://whc.unesco.org/en/list/688
-  { id: 'kyoto', name: '京都', region: 'main', lng: 135.752778, lat: 35.060278 },
-  // 來源：https://www.wikidata.org/wiki/Q188754
-  // 已目視核對：https://whc.unesco.org/en/list/661
-  { id: 'himeji', name: '姬路城', region: 'main', lng: 134.693611, lat: 34.839444 },
-  // 來源：https://en.wikipedia.org/wiki/Shuri_Castle
-  // TODO: verify，需對照 https://whc.unesco.org/en/list/972
-  { id: 'shuri', name: '首里城', region: 'ryukyu', lng: 127.719444, lat: 26.216944 },
-  // 來源：https://en.wikipedia.org/wiki/Chichijima
-  // TODO: verify，需對照 https://whc.unesco.org/en/list/1362
-  { id: 'chichijima', name: '小笠原父島', region: 'ogasawara', lng: 142.208333, lat: 27.066667 },
-]
+import { useProjection } from '@/composables/useProjection'
 
 const svg = ref<SVGSVGElement | null>(null)
 const size = useElementSize(svg)
 const { mainProjection, mainPaths, insets, project } = useProjection(size)
+const { heritages } = useHeritages()
 const { transform } = useMapZoom(svg, size, mainProjection)
 
 const isReady = computed(() => size.value.width > 0 && size.value.height > 0)
@@ -34,10 +17,11 @@ const isReady = computed(() => size.value.width > 0 && size.value.height > 0)
 // 標點放在縮放的 <g> 外面，縮放時只有位置會跟著變，圓點大小不變。
 // 插圖框固定不動，所以框內的標點不套用縮放。
 const markers = computed(() =>
-  testPoints.map((point) => {
-    const position = project(point.region, point.lng, point.lat)
-    const [x, y] = point.region === 'main' ? transform.value.apply(position) : position
-    return { id: point.id, name: point.name, region: point.region, x, y }
+  heritages.value.map(({ id, name, region, lng, lat }) => {
+    const position = project(region, lng, lat)
+    const [x, y] = region === 'main' ? transform.value.apply(position) : position
+    // TODO: Phase 6 改用目前語言取值
+    return { id, name: name.zh, region, x, y }
   }),
 )
 const mainMarkers = computed(() => markers.value.filter((marker) => marker.region === 'main'))

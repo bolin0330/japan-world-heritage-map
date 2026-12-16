@@ -1,0 +1,39 @@
+export interface LocalizedText {
+  zh: string
+  en: string
+  ja?: string
+}
+
+/** 決定標點使用哪個投影：main 是主地圖，其餘是插圖框。 */
+export const REGIONS = ['main', 'ryukyu', 'ogasawara'] as const
+export type Region = (typeof REGIONS)[number]
+
+export type HeritageCategory = 'cultural' | 'natural'
+
+export interface HeritageImage {
+  url: string
+  author: string
+  license: string
+  /** 圖片原始頁面，用來標示出處。 */
+  sourceUrl: string
+}
+
+/** Firestore `heritages` 集合的一筆文件，id 是文件 ID，不存在欄位裡。 */
+export interface Heritage {
+  id: string
+  /** UNESCO 世界遺產編號。 */
+  whcId: number
+  name: LocalizedText
+  description: LocalizedText
+  category: HeritageCategory
+  region: Region
+  lat: number
+  lng: number
+  inscribedYear: number
+  /** 登錄基準，例如 ['ii', 'iv']。 */
+  criteria: string[]
+  /** 構成資產；單一地點的遺產為空陣列。 */
+  components: LocalizedText[]
+  images: HeritageImage[]
+  unescoUrl: string
+}

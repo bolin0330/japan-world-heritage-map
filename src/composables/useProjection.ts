@@ -4,6 +4,7 @@ import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import ogasawaraJson from '@/assets/geo/ogasawara-islands.json'
 import prefecturesJson from '@/assets/geo/japan-prefectures.json'
+import type { Region } from '@/types/heritage'
 
 export interface Size {
   width: number
@@ -15,8 +16,7 @@ export interface Rect extends Size {
   y: number
 }
 
-export type InsetRegion = 'ryukyu' | 'ogasawara'
-export type Region = 'main' | InsetRegion
+export type InsetRegion = Exclude<Region, 'main'>
 
 type RegionFeatures = GeoJSON.FeatureCollection<GeoJSON.MultiPolygon, { name: string }>
 
