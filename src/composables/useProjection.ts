@@ -29,6 +29,7 @@ const PADDING_RATIO = 0.04
 
 /** 插圖框的版面設定，單位是 px。 */
 const INSET_MARGIN = 16
+const INSET_GAP = 8
 const INSET_PADDING = 12
 const INSET_MIN_HEIGHT = 110
 const INSET_MAX_HEIGHT = 180
@@ -95,33 +96,44 @@ function fitRegion(region: Region, rect: Rect, padding: number): GeoProjection {
   )
 }
 
+/** 兩個插圖框並排在右下角：琉球在左，小笠原在右。 */
 function layoutInsets({ width, height }: Size): Record<InsetRegion, Rect> {
   const insetHeight = Math.min(
     INSET_MAX_HEIGHT,
     Math.max(INSET_MIN_HEIGHT, Math.min(width * 0.36, height * 0.24)),
   )
-  const y = height - INSET_MARGIN - insetHeight
   const ryukyuWidth = insetHeight * INSET_ASPECT_RATIO.ryukyu
   const ogasawaraWidth = insetHeight * INSET_ASPECT_RATIO.ogasawara
+  const y = height - INSET_MARGIN - insetHeight
+  const ogasawaraX = width - INSET_MARGIN - ogasawaraWidth
   return {
-    ryukyu: { x: INSET_MARGIN, y, width: ryukyuWidth, height: insetHeight },
-    ogasawara: {
-      x: width - INSET_MARGIN - ogasawaraWidth,
+    ryukyu: {
+      x: ogasawaraX - INSET_GAP - ryukyuWidth,
       y,
-      width: ogasawaraWidth,
+      width: ryukyuWidth,
       height: insetHeight,
     },
+    ogasawara: { x: ogasawaraX, y, width: ogasawaraWidth, height: insetHeight },
   }
 }
 
-/** 主地圖優先使用整個畫面；若九州會被左下的琉球框擋住，就改用框上方的空間。 */
-function fitMain(size: Size, ryukyuRect: Rect): GeoProjection {
+/**
+ * 主地圖優先使用整個畫面；若有陸地會被插圖框擋住，就改用框上方的空間。
+ * 日本呈斜向，外框的右下角是海，所以要逐點檢查，不能只比對外框。
+ */
+function fitMain(size: Size, insets: Record<InsetRegion, Rect>): GeoProjection {
   const padding = Math.min(size.width, size.height) * PADDING_RATIO
   const full = fitRegion('main', { x: 0, y: 0, ...size }, padding)
-  const [[left], [, bottom]] = geoPath(full).bounds(regionFeatures.main)
-  const isCovered = left < ryukyuRect.x + ryukyuRect.width && bottom > ryukyuRect.y
+  const left = insets.ryukyu.x - INSET_GAP
+  const top = insets.ryukyu.y - INSET_GAP
+  const isCovered = regionFeatures.main.features.some(({ geometry }) =>
+    geometry.coordinates.flat(2).some((position) => {
+      const point = full(position as [number, number])
+      return point !== null && point[0] > left && point[1] > top
+    }),
+  )
   if (!isCovered) return full
-  return fitRegion('main', { x: 0, y: 0, width: size.width, height: ryukyuRect.y }, padding)
+  return fitRegion('main', { x: 0, y: 0, width: size.width, height: insets.ryukyu.y }, padding)
 }
 
 function toPaths(region: Region, projection: GeoProjection) {
@@ -136,7 +148,7 @@ function toPaths(region: Region, projection: GeoProjection) {
 export function useProjection(size: Ref<Size>) {
   const insetRects = computed(() => layoutInsets(size.value))
 
-  const mainProjection = computed(() => fitMain(size.value, insetRects.value.ryukyu))
+  const mainProjection = computed(() => fitMain(size.value, insetRects.value))
 
   const projections = computed<Record<Region, GeoProjection>>(() => ({
     main: mainProjection.value,
