@@ -81,9 +81,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <div class="map-container">
+  <div class="relative h-full w-full overflow-hidden">
     <!-- 點地圖空白處時收起觸控的 tooltip -->
-    <svg ref="svg" class="map" @click="store.pinnedId = null">
+    <svg
+      ref="svg"
+      class="block h-full w-full cursor-grab touch-none bg-slate-100 active:cursor-grabbing dark:bg-slate-900"
+      @click="store.pinnedId = null"
+    >
       <template v-if="isReady">
         <g :transform="transform.toString()">
           <path
@@ -112,7 +116,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         <g
           v-for="inset in insets"
           :key="inset.region"
-          class="inset"
+          class="cursor-default"
           @wheel.stop.prevent
           @mousedown.stop
           @dblclick.stop
@@ -150,7 +154,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         <!-- 把目前的標點再畫一次在最上層，避免被重疊的標點蓋住；只負責顯示，不接收事件 -->
         <HeritageMarker
           v-if="activeMarker"
-          class="raised"
+          class="pointer-events-none"
           :x="activeMarker.x"
           :y="activeMarker.y"
           :label="activeMarker.label"
@@ -173,46 +177,17 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </template>
 
 <style scoped>
-.map-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
+@reference '../assets/main.css';
 
-.map {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--map-sea);
-  cursor: grab;
-  touch-action: none;
-}
-
-.map:active {
-  cursor: grabbing;
-}
-
-.inset {
-  cursor: default;
-}
-
+/* SVG 的填色、外框與圓角 */
 .inset-frame {
-  rx: var(--inset-radius);
-  fill: var(--inset-background);
-  stroke: var(--inset-border);
-  stroke-width: var(--inset-border-width);
+  rx: 6px;
+  @apply fill-slate-200 stroke-slate-500 stroke-[1.5] dark:fill-slate-800 dark:stroke-slate-400;
 }
 
 .prefecture {
-  fill: var(--map-land);
-  stroke: var(--map-border);
-  stroke-width: var(--map-border-width);
+  @apply fill-stone-50 stroke-slate-400 stroke-[0.75] dark:fill-slate-700 dark:stroke-slate-500;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-}
-
-.raised {
-  pointer-events: none;
 }
 </style>

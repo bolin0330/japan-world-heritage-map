@@ -3,13 +3,7 @@ import JapanMap from '@/components/JapanMap.vue'
 </script>
 
 <template>
-  <main>
+  <main class="h-dvh">
     <JapanMap />
   </main>
 </template>
-
-<style scoped>
-main {
-  height: 100dvh;
-}
-</style>

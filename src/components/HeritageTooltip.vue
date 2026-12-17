@@ -3,7 +3,7 @@ import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLocalizedText } from '@/composables/useLocalizedText'
 import type { Size } from '@/composables/useProjection'
-import type { Heritage } from '@/types/heritage'
+import type { Heritage, HeritageCategory } from '@/types/heritage'
 
 const props = defineProps<{
   heritage: Heritage
@@ -19,6 +19,11 @@ defineEmits<{ viewDetails: [] }>()
 
 const { t } = useI18n()
 const localize = useLocalizedText()
+
+const CATEGORY_COLORS: Record<HeritageCategory, string> = {
+  cultural: 'text-orange-700 dark:text-orange-300',
+  natural: 'text-green-700 dark:text-green-400',
+}
 
 /** 與標點的距離、與畫面邊緣的最小距離，單位 px。 */
 const GAP = 14
@@ -47,8 +52,8 @@ watch(() => [props.heritage.id, props.anchor.x, props.anchor.y, props.bounds], u
 <template>
   <div
     ref="tooltip"
-    class="tooltip"
-    :class="{ interactive }"
+    class="absolute w-max max-w-64 overflow-hidden rounded-lg bg-white text-slate-800 shadow-lg dark:bg-slate-800 dark:text-slate-100"
+    :class="interactive ? 'pointer-events-auto' : 'pointer-events-none'"
     role="tooltip"
     :style="
       position ? { left: `${position.left}px`, top: `${position.top}px` } : { visibility: 'hidden' }
@@ -56,85 +61,26 @@ watch(() => [props.heritage.id, props.anchor.x, props.anchor.y, props.bounds], u
   >
     <img
       v-if="heritage.images[0]"
-      class="thumbnail"
+      class="block h-30 w-full object-cover"
       :src="heritage.images[0].url"
       :alt="localize(heritage.name)"
     />
-    <div class="body">
-      <p class="name">{{ localize(heritage.name) }}</p>
-      <p class="meta">
-        <span class="category" :class="heritage.category">
+    <div class="px-3 py-2">
+      <p class="text-base leading-snug font-semibold">{{ localize(heritage.name) }}</p>
+      <p class="mt-1 flex gap-2 text-sm text-slate-500 dark:text-slate-400">
+        <span :class="CATEGORY_COLORS[heritage.category]">
           {{ t(`heritage.category.${heritage.category}`) }}
         </span>
         <span>{{ t('heritage.inscribedYear', { year: heritage.inscribedYear }) }}</span>
       </p>
-      <button v-if="interactive" class="details" type="button" @click="$emit('viewDetails')">
+      <button
+        v-if="interactive"
+        class="mt-2 cursor-pointer rounded bg-slate-800 px-3 py-1 text-sm text-white dark:bg-slate-100 dark:text-slate-900"
+        type="button"
+        @click="$emit('viewDetails')"
+      >
         {{ t('heritage.viewDetails') }}
       </button>
     </div>
   </div>
 </template>
-
-<style scoped>
-.tooltip {
-  position: absolute;
-  width: max-content;
-  max-width: var(--tooltip-max-width);
-  overflow: hidden;
-  border-radius: var(--tooltip-radius);
-  background: var(--tooltip-background);
-  color: var(--tooltip-text);
-  box-shadow: var(--tooltip-shadow);
-  /* 滑鼠模式下不攔截滑鼠，避免 tooltip 蓋住標點時反覆出現、消失 */
-  pointer-events: none;
-}
-
-.tooltip.interactive {
-  pointer-events: auto;
-}
-
-.thumbnail {
-  display: block;
-  width: 100%;
-  height: var(--tooltip-thumbnail-height);
-  object-fit: cover;
-}
-
-.body {
-  padding: var(--space-2) var(--space-3);
-}
-
-.name {
-  font-size: var(--font-size-md);
-  font-weight: 600;
-  line-height: var(--line-height-tight);
-}
-
-.meta {
-  display: flex;
-  gap: var(--space-2);
-  margin-top: var(--space-1);
-  font-size: var(--font-size-sm);
-  color: var(--tooltip-text-muted);
-}
-
-.category.cultural {
-  color: var(--color-cultural);
-}
-
-.category.natural {
-  color: var(--color-natural);
-}
-
-.details {
-  margin-top: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  border: none;
-  border-radius: var(--radius-sm);
-  background: var(--button-background);
-  color: var(--button-text);
-  font: inherit;
-  font-size: var(--font-size-sm);
-  cursor: pointer;
-}
-</style>
