@@ -1,0 +1,10 @@
+{
+  "heritage": {
+    "category": {
+      "cultural": "Cultural",
+      "natural": "Natural"
+    },
+    "inscribedYear": "Inscribed {year}",
+    "viewDetails": "View details"
+  }
+}

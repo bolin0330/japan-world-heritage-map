@@ -1,0 +1,10 @@
+{
+  "heritage": {
+    "category": {
+      "cultural": "文化遺產",
+      "natural": "自然遺產"
+    },
+    "inscribedYear": "{year} 年登錄",
+    "viewDetails": "查看詳情"
+  }
+}
