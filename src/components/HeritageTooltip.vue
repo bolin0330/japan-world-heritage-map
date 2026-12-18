@@ -62,7 +62,7 @@ watch(() => [props.heritage.id, props.anchor.x, props.anchor.y, props.bounds], u
     <img
       v-if="heritage.images[0]"
       class="block h-30 w-full object-cover"
-      :src="heritage.images[0].url"
+      :src="heritage.images[0].thumbnailUrl ?? heritage.images[0].url"
       :alt="localize(heritage.name)"
     />
     <div class="px-3 py-2">

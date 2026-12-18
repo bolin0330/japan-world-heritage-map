@@ -6,7 +6,7 @@ export const useHeritageStore = defineStore('heritage', () => {
   const hoveredId = ref<string | null>(null)
   /** 觸控點一下後固定顯示 tooltip 的標點。 */
   const pinnedId = ref<string | null>(null)
-  /** 要開啟詳情的遺產，Phase 5 的 Modal 會使用。 */
+  /** 開啟詳情 Modal 的遺產，關閉時設回 null。 */
   const selectedId = ref<string | null>(null)
 
   /** 目前要顯示 tooltip 的標點，固定顯示的優先。 */

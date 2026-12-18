@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import HeritageDetailModal from './HeritageDetailModal.vue'
 import HeritageMarker from './HeritageMarker.vue'
 import HeritageTooltip from './HeritageTooltip.vue'
 import { useElementSize } from '@/composables/useElementSize'
@@ -16,6 +17,11 @@ const { heritages } = useHeritages()
 const { transform } = useMapZoom(svg, size, mainProjection)
 const store = useHeritageStore()
 const localize = useLocalizedText()
+
+/** 詳情 Modal 顯示的遺產，由 store.selectedId 決定。 */
+const selectedHeritage = computed(
+  () => heritages.value.find(({ id }) => id === store.selectedId) ?? null,
+)
 
 const isReady = computed(() => size.value.width > 0 && size.value.height > 0)
 
@@ -173,6 +179,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       :interactive="store.pinnedId === activeMarker.id"
       @view-details="store.select(activeMarker.id)"
     />
+
+    <HeritageDetailModal :heritage="selectedHeritage" @close="store.selectedId = null" />
   </div>
 </template>
 

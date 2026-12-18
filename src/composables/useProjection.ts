@@ -4,7 +4,7 @@ import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import ogasawaraJson from '@/assets/geo/ogasawara-islands.json'
 import prefecturesJson from '@/assets/geo/japan-prefectures.json'
-import type { Region } from '@/types/heritage'
+import { REGIONS, type Region } from '@/types/heritage'
 
 export interface Size {
   width: number
@@ -172,4 +172,49 @@ export function useProjection(size: Ref<Size>) {
   }
 
   return { mainProjection, mainPaths, insets, project }
+}
+
+const OVERVIEW_WIDTH = 280
+const OVERVIEW_PADDING = 10
+
+export interface OverviewMap {
+  /** 依陸地範圍算出的 viewBox，寬度固定，高度隨形狀而定。 */
+  viewBox: string
+  paths: { key: string; d: string }[]
+  project: (lng: number, lat: number) => [number, number]
+}
+
+let overviewMap: OverviewMap | null = null
+
+/**
+ * 詳細頁的位置小地圖：本土、琉球、小笠原畫在同一個投影的真實位置。
+ * 尺寸固定、不會縮放，所以只計算一次。
+ */
+export function useOverviewMap(): OverviewMap {
+  overviewMap ??= createOverviewMap()
+  return overviewMap
+}
+
+function createOverviewMap(): OverviewMap {
+  const all: RegionFeatures = {
+    type: 'FeatureCollection',
+    features: REGIONS.flatMap((region) => regionFeatures[region].features),
+  }
+  const projection = geoMercator().fitWidth(OVERVIEW_WIDTH, all)
+  const path = geoPath(projection)
+  const [[x0, y0], [x1, y1]] = path.bounds(all)
+  return {
+    viewBox: [
+      x0 - OVERVIEW_PADDING,
+      y0 - OVERVIEW_PADDING,
+      x1 - x0 + OVERVIEW_PADDING * 2,
+      y1 - y0 + OVERVIEW_PADDING * 2,
+    ].join(' '),
+    // 同一縣可能同時出現在本土與插圖區（例如東京、鹿兒島），所以用索引當 key
+    paths: all.features.map((prefecture, index) => ({
+      key: String(index),
+      d: path(prefecture) ?? '',
+    })),
+    project: (lng, lat) => projection([lng, lat]) ?? [NaN, NaN],
+  }
 }

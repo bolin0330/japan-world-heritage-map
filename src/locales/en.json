@@ -5,6 +5,28 @@
       "natural": "Natural"
     },
     "inscribedYear": "Inscribed {year}",
-    "viewDetails": "View details"
+    "viewDetails": "View details",
+    "detail": {
+      "close": "Close",
+      "photoCredit": "Photo: {author} ({license})",
+      "source": "Source",
+      "location": "Location",
+      "locationLabel": "Location of {name} in Japan",
+      "criteria": "Selection criteria",
+      "components": "Component parts ({count})",
+      "unesco": "UNESCO page"
+    },
+    "criteria": {
+      "i": "A masterpiece of human creative genius",
+      "ii": "An important interchange of human values in architecture, technology, arts, town planning or landscape design",
+      "iii": "A unique testimony to a cultural tradition or a civilisation, living or disappeared",
+      "iv": "An outstanding example of a building, ensemble or landscape illustrating a significant stage in human history",
+      "v": "An outstanding example of a traditional settlement or land or sea use representative of a culture",
+      "vi": "Directly associated with events, traditions, ideas, beliefs or works of art and literature of universal significance",
+      "vii": "Superlative natural phenomena or areas of exceptional natural beauty",
+      "viii": "An outstanding example of major stages of Earth’s history, including the record of life and geological processes",
+      "ix": "An outstanding example of ongoing ecological and biological processes in the evolution of ecosystems and communities",
+      "x": "The most important natural habitats for the in-situ conservation of biological diversity, including threatened species"
+    }
   }
 }

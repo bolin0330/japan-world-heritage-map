@@ -11,7 +11,10 @@ export type Region = (typeof REGIONS)[number]
 export type HeritageCategory = 'cultural' | 'natural'
 
 export interface HeritageImage {
+  /** 詳細頁用的大圖。 */
   url: string
+  /** tooltip 用的小圖，沒有時改用 url。 */
+  thumbnailUrl?: string
   author: string
   license: string
   /** 圖片原始頁面，用來標示出處。 */
@@ -24,7 +27,10 @@ export interface Heritage {
   /** UNESCO 世界遺產編號。 */
   whcId: number
   name: LocalizedText
+  /** tooltip 用的一句話摘要。 */
   description: LocalizedText
+  /** 詳細頁的完整介紹，段落之間以空行分隔；沒有時改用 description。 */
+  overview?: LocalizedText
   category: HeritageCategory
   region: Region
   lat: number
