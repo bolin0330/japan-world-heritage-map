@@ -1033,8 +1033,8 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlinkH
-    // 座標：https://www.wikidata.org/wiki/Q324638（沖之島）
-    // TODO: verify 座標、構成資產的英文名稱（自行音譯）
+    // 座標：UNESCO 構成資產 1535-001 Okinoshima 的 N34°14'42" E130°6'20"
+    // 構成資產英文名稱：同一份 UNESCO 清單（1535-001 至 1535-008），與下方 components 一致
     id: 'okinoshima',
     whcId: 1535,
     name: {

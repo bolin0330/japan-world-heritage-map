@@ -3,6 +3,7 @@ import { geoBounds, geoMercator, geoPath, type GeoProjection } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import ogasawaraJson from '@/assets/geo/ogasawara-islands.json'
+import okinoshimaJson from '@/assets/geo/okinoshima.json'
 import prefecturesJson from '@/assets/geo/japan-prefectures.json'
 import { REGIONS, type Region } from '@/types/heritage'
 
@@ -41,7 +42,7 @@ const topology = prefecturesJson as unknown as Topology<{
 }>
 
 const regionFeatures: Record<Region, RegionFeatures> = {
-  main: extractRegion((_, north) => north >= MAIN_REGION_MIN_LATITUDE),
+  main: withOkinoshima(extractRegion((_, north) => north >= MAIN_REGION_MIN_LATITUDE)),
   ryukyu: extractRegion(
     (west, north) => north < MAIN_REGION_MIN_LATITUDE && west < RYUKYU_MAX_LONGITUDE,
   ),
@@ -56,6 +57,24 @@ const regionFeatures: Record<Region, RegionFeatures> = {
       },
     ],
   },
+}
+
+/**
+ * 沖之島（宗像・沖之島遺產）只有約 1 km，在全國版資料中被簡化掉了，
+ * 所以另外補上較精細的輪廓，放大地圖時標點底下才會有陸地。
+ */
+function withOkinoshima(collection: RegionFeatures): RegionFeatures {
+  return {
+    type: 'FeatureCollection',
+    features: [
+      ...collection.features,
+      {
+        type: 'Feature',
+        properties: { name: okinoshimaJson.properties.N03_001 },
+        geometry: okinoshimaJson.geometry as GeoJSON.MultiPolygon,
+      },
+    ],
+  }
 }
 
 /** 取出符合條件的島嶼，條件依每塊多邊形的最西經度與最北緯度判斷。 */
