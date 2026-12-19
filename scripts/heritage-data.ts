@@ -11,8 +11,8 @@ function toComponents(rows: [zh: string, en: string, ja: string][]): LocalizedTe
 
 export const heritageData: Heritage[] = [
   {
-    // 登錄年、基準、座標：https://en.wikipedia.org/wiki/Shiretoko_National_Park（座標已目視核對）
-    // TODO: verify 登錄年與基準
+    // 登錄年、基準：與 UNESCO 一致（https://whc.unesco.org/en/statesparties/jp）
+    // 座標：https://en.wikipedia.org/wiki/Shiretoko_National_Park（已目視核對）
     id: 'shiretoko',
     whcId: 1193,
     name: { zh: '知床國家公園', en: 'Shiretoko National Park', ja: '知床国立公園' },
@@ -20,7 +20,7 @@ export const heritageData: Heritage[] = [
       zh: '位於北海道東北端的半島與周邊海域，以海洋與陸地相互影響的生態系，以及棕熊、虎頭海鵰等野生動物聞名。',
       en: 'A peninsula and its surrounding sea at the north-eastern tip of Hokkaido, known for its linked marine and land ecosystems and for wildlife such as brown bears and Steller’s sea eagles.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，已核對，無數字或年代主張
     overview: {
       zh: '知床半島位於北海道東北端，名稱源自愛奴語，意思是「大地的盡頭」。冬季流冰南下至此，是北半球能見到海冰的緯度最低的地區之一，流冰帶來的豐富浮游生物，支撐起海洋與陸地緊密相連的食物鏈。\n\n鮭魚與鱒魚沿河洄游產卵，成為棕熊、毛腿漁鴞與虎頭海鵰等動物的食物，周邊海域也有海豹與鯨豚出沒。半島大部分地區沒有道路，保留了原始的自然環境。',
       en: 'The Shiretoko Peninsula lies at the north-eastern tip of Hokkaido; its name comes from an Ainu word meaning “the end of the earth”. In winter, drift ice reaches its coast, one of the lowest latitudes in the Northern Hemisphere where sea ice forms, and the plankton it brings supports a food web that links the sea and the land.\n\nSalmon and trout swim up its rivers to spawn, feeding brown bears, Blakiston’s fish owls and Steller’s sea eagles, while seals, whales and dolphins live in the surrounding waters. Most of the peninsula has no roads and remains largely untouched.',
@@ -47,9 +47,8 @@ export const heritageData: Heritage[] = [
     unescoUrl: 'https://whc.unesco.org/en/list/1193',
   },
   {
-    // 登錄年、基準：https://en.wikipedia.org/wiki/Shirakami-Sanchi
+    // 登錄年、基準：與 UNESCO 一致（https://whc.unesco.org/en/statesparties/jp）
     // 座標：N40°27′09″ E140°06′56″（使用者從來源核對後提供），換算為 40.4525, 140.1156
-    // TODO: verify 登錄年、基準
     id: 'shirakami-sanchi',
     whcId: 663,
     name: { zh: '白神山地', en: 'Shirakami-Sanchi', ja: '白神山地' },
@@ -57,7 +56,7 @@ export const heritageData: Heritage[] = [
       zh: '橫跨青森縣與秋田縣的山地，保存著大片未經開發的日本山毛櫸原生林。',
       en: 'A mountain area across Aomori and Akita Prefectures that preserves a large virgin forest of Japanese beech.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，已核對，無數字或年代主張
     overview: {
       zh: '白神山地橫跨青森縣與秋田縣，保存著東亞規模最大、幾乎未受人為干擾的日本山毛櫸原生林。這種森林在最後一次冰期結束後曾廣泛覆蓋日本北部的山地，如今多已消失。\n\n多雪的氣候孕育出穩定的山毛櫸森林生態系，林中棲息著亞洲黑熊、日本獼猴、日本鬣羚與黑啄木鳥等動物。核心區域禁止開發，進入須事先申請。',
       en: 'Shirakami-Sanchi, straddling Aomori and Akita Prefectures, preserves the largest virgin forest of Japanese beech remaining in East Asia. Forests like this covered the mountains of northern Japan after the last ice age, but most have since disappeared.\n\nHeavy snowfall sustains a stable beech forest ecosystem that is home to Asian black bears, Japanese macaques, Japanese serows and black woodpeckers. The core area is closed to development, and entry requires prior permission.',
@@ -85,7 +84,7 @@ export const heritageData: Heritage[] = [
   {
     // 座標：https://www.wikidata.org/wiki/Q874027（已目視核對）
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlink3
-    // TODO: verify 構成資產的英文名稱
+    // 構成資產英文名稱：已與 UNESCO 核對；鹿苑寺、慈照寺、本願寺的括號別名為本專案所加，與中日文的括號對應（UNESCO 無括號）
     id: 'kyoto',
     whcId: 688,
     name: {
@@ -97,7 +96,7 @@ export const heritageData: Heritage[] = [
       zh: '分布在京都市、宇治市與大津市的 17 處寺院、神社與城郭，呈現日本古都的木造建築與庭園文化。',
       en: 'Seventeen temples, shrines and a castle in Kyoto, Uji and Otsu that show the wooden architecture and garden culture of Japan’s former capital.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '794 年遷都平安京後，京都作為天皇居住的首都長達一千多年，也是日本宗教、文化與工藝的中心。市中心雖屢遭戰火，周圍山麓的大型寺院、山莊與庭園卻得以保存下來。\n\n構成資產包括清水寺、延曆寺、金閣寺、銀閣寺、平等院與二條城等 17 處寺社與城郭，分布在京都市、宇治市與滋賀縣大津市。這些建築與庭園呈現了日本木造建築與造園藝術在各個時代的發展，對日本乃至海外的庭園設計影響深遠。',
       en: 'After the capital moved to Heian-kyo in 794, Kyoto remained the imperial capital for more than a thousand years and was the centre of Japanese religion, culture and craftsmanship. Although the city centre was repeatedly damaged by war, great temples, villas and gardens on the surrounding hillsides survived.\n\nThe 17 component parts, in Kyoto, Uji and Otsu, include Kiyomizu-dera, Enryaku-ji, Kinkaku-ji, Ginkaku-ji, Byodo-in and Nijo Castle. Together they trace the development of Japanese wooden architecture and garden design, which has influenced gardens in Japan and around the world.',
@@ -158,7 +157,7 @@ export const heritageData: Heritage[] = [
       zh: '位於兵庫縣姬路市，是 17 世紀初日本木造城郭建築的代表，因潔白的外牆又稱「白鷺城」。',
       en: 'A castle in Himeji, Hyogo Prefecture, and a leading example of early 17th-century Japanese wooden castle architecture, also called the White Heron Castle for its white walls.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '姬路城位於兵庫縣姬路市，現存的主要建築多完成於 17 世紀初，是日本現存城郭中規模最大、保存最完整的代表。經過多次整修，主要建築的原貌仍完整保留。\n\n大天守與三座小天守以走廊相連，層層疊疊的屋頂搭配白色灰泥外牆，宛如展翅的白鷺，因此又稱「白鷺城」。迷宮般的通道、城門與石垣兼具防禦機能與美感，被視為日本城郭建築的巔峰。',
       en: 'Himeji Castle in Hyogo Prefecture, whose main buildings largely date from the early 17th century, is the largest and best-preserved surviving Japanese castle. Despite several restoration campaigns, its principal structures remain intact.\n\nIts main keep and three smaller keeps are linked by corridors, and the layered roofs and white plastered walls resemble a heron taking flight, giving it the name White Heron Castle. Its maze of paths, gates and stone walls combines defence with beauty, and it is regarded as the pinnacle of Japanese castle architecture.',
@@ -199,10 +198,10 @@ export const heritageData: Heritage[] = [
       zh: '位於奈良縣明日香村、橿原市與櫻井市的 19 處遺跡，包含宮殿、寺院與墳墓，見證 6 世紀末至 8 世紀初日本國家的形成。',
       en: 'Nineteen palace, temple and tomb sites in Asuka, Kashihara and Sakurai, Nara Prefecture, that bear witness to the formation of the Japanese state from the late 6th to the early 8th century.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
-      zh: '6 世紀末至 8 世紀初，奈良盆地南部的飛鳥與藤原地區是日本的政治與文化中心。這段時期，日本吸收中國與朝鮮半島的制度、佛教與技術，逐步建立以天皇為中心的中央集權國家。\n\n19 處構成資產分為宮殿與官衙遺跡、佛教寺院遺跡及古墳三類，包括飛鳥宮跡、藤原宮跡、飛鳥寺跡，以及繪有壁畫的高松塚古墳與龜虎古墳。藤原京是日本第一座仿照中國都城、規劃棋盤式街道的都城，710 年遷都平城京（奈良）後走入歷史。',
-      en: 'From the late 6th to the early 8th century, the Asuka and Fujiwara area in the southern Nara Basin was the political and cultural centre of Japan. During this period Japan adopted institutions, Buddhism and technology from China and the Korean Peninsula and built a centralised state headed by the emperor.\n\nThe 19 component parts are palace and government office sites, Buddhist temple sites and mounded tombs, including the Asuka and Fujiwara Palace Sites, the Asuka-dera Temple Site and the painted Takamatsuzuka and Kitora tombs. Fujiwara-kyo was Japan’s first capital laid out on a Chinese-style street grid; it was abandoned when the capital moved to Heijo-kyo (Nara) in 710.',
+      zh: '6 世紀末至 8 世紀初，奈良盆地南部的飛鳥與藤原地區是日本的政治與文化中心。這段時期，日本吸收中國與朝鮮半島的制度、佛教與技術，逐步建立以天皇為中心的中央集權國家。\n\n19 處構成資產分為宮殿與官衙遺跡、佛教寺院遺跡及古墳三類，包括飛鳥宮跡、藤原宮跡、飛鳥寺跡，以及繪有壁畫的高松塚古墳與龜虎古墳。藤原京是日本早期仿照中國都城、規劃棋盤式街道的都城之一，710 年遷都平城京（奈良）後走入歷史。',
+      en: 'From the late 6th to the early 8th century, the Asuka and Fujiwara area in the southern Nara Basin was the political and cultural centre of Japan. During this period Japan adopted institutions, Buddhism and technology from China and the Korean Peninsula and built a centralised state headed by the emperor.\n\nThe 19 component parts are palace and government office sites, Buddhist temple sites and mounded tombs, including the Asuka and Fujiwara Palace Sites, the Asuka-dera Temple Site and the painted Takamatsuzuka and Kitora tombs. Fujiwara-kyo was one of Japan’s early capitals laid out on a Chinese-style street grid; it was abandoned when the capital moved to Heijo-kyo (Nara) in 710.',
     },
     category: 'cultural',
     region: 'main',
@@ -250,8 +249,7 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlink1
-    // 座標：https://www.wikidata.org/wiki/Q1333799
-    // TODO: verify 座標
+    // 座標：法隆寺，與 Wikidata https://www.wikidata.org/wiki/Q1333799 一致，與 UNESCO 代表點相距約 22 m
     id: 'horyu-ji',
     whcId: 660,
     name: {
@@ -263,7 +261,7 @@ export const heritageData: Heritage[] = [
       zh: '位於奈良縣斑鳩町，包含法隆寺與法起寺，其中有建於 7、8 世紀、世界現存最古老的木造建築。',
       en: 'The temples of Horyu-ji and Hokki-ji in Ikaruga, Nara Prefecture, including 7th- and 8th-century buildings that are among the oldest surviving wooden structures in the world.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '法隆寺地區的佛教建築物位於奈良縣斑鳩町，由法隆寺與法起寺的 48 棟建築組成，其中有些建於 7 世紀末至 8 世紀初，是世界現存最古老的木造建築之一。\n\n法隆寺相傳由聖德太子創建。這些建築建於佛教傳入日本後不久，反映了日本吸收中國建築樣式、並逐漸發展出獨特風格的過程，對後來日本的寺院建築影響深遠。',
       en: 'The Buddhist monuments of Horyu-ji and Hokki-ji in Ikaruga, Nara Prefecture, comprise 48 buildings, some dating from the late 7th or early 8th century and among the oldest surviving wooden buildings in the world.\n\nHoryu-ji is traditionally said to have been founded by Prince Shotoku. Built shortly after Buddhism reached Japan, the monuments show how Chinese architecture was adapted into a distinctly Japanese style, and they greatly influenced later temple architecture in Japan.',
@@ -292,8 +290,8 @@ export const heritageData: Heritage[] = [
     unescoUrl: 'https://whc.unesco.org/en/list/660',
   },
   {
-    // 登錄年、基準、座標：https://www.wikidata.org/wiki/Q242176
-    // TODO: verify 登錄年、基準、座標
+    // 登錄年、基準：與 UNESCO 一致（https://whc.unesco.org/en/statesparties/jp）
+    // 座標：Wikidata 代表點 https://www.wikidata.org/wiki/Q242176，與 UNESCO 定期報告的代表點相距約 2.87 km
     id: 'yakushima',
     whcId: 662,
     name: { zh: '屋久島國家公園', en: 'Yakushima National Park', ja: '屋久島国立公園' },
@@ -301,7 +299,7 @@ export const heritageData: Heritage[] = [
       zh: '九州南方的島嶼，從海岸的亞熱帶植物到高山植被呈現明顯的垂直分布，並有樹齡逾千年的屋久杉。',
       en: 'An island south of Kyushu where vegetation changes from subtropical coast to high mountains, home to Japanese cedars more than 1,000 years old.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '屋久島位於九州南方約 60 公里的海上，島上山峰高度接近 2,000 公尺。從海岸的亞熱帶植物、山腰的溫帶雨林到山頂的高山植被，呈現北半球罕見的垂直植被分布。\n\n島上雨量豐沛，生長著大量稱為「屋久杉」的日本柳杉，其中有樹齡超過千年的巨木，最著名的是繩文杉。世界遺產範圍約佔全島面積的五分之一。',
       en: 'Yakushima lies about 60 km south of Kyushu, with peaks approaching 2,000 m. Its vegetation changes from subtropical plants on the coast to temperate rainforest and then high moorland near the summits, a vertical sequence rare in the Northern Hemisphere.\n\nHeavy rainfall supports forests of Japanese cedar known as yakusugi, some more than 1,000 years old, the most famous being the Jomon Sugi. About a fifth of the island is included in the property.',
@@ -328,8 +326,9 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlink4
-    // 座標：https://www.wikidata.org/wiki/Q877626
-    // TODO: verify 座標、構成資產的英文名稱（自行音譯）
+    // 座標：荻町一帶的代表點（https://www.wikidata.org/wiki/Q877626），與 UNESCO 荻町點相距約 0.23 km，不是五箇山
+    // 構成資產英文名稱：已與 UNESCO 核對
+    // 構成資產數量：UNESCO 把荻町列為 Ogimachi Village 1／2，共 4 個 component；這裡依文化廳列 3 處（已決定維持）
     id: 'shirakawa-go-gokayama',
     whcId: 734,
     name: {
@@ -341,7 +340,7 @@ export const heritageData: Heritage[] = [
       zh: '位於岐阜縣與富山縣山區的三座聚落，以陡斜茅草屋頂的合掌造民家聞名。',
       en: 'Three mountain villages in Gifu and Toyama Prefectures known for gassho-style houses with steep thatched roofs.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '白川鄉與五箇山位於岐阜縣與富山縣交界的深山中，包括荻町、相倉與菅沼三座聚落。這裡過去交通不便，居民以種植桑樹、養蠶等方式維生。\n\n聚落以「合掌造」民家聞名：屋頂以茅草覆蓋、坡度陡峭，能承受冬季大雪，寬敞的閣樓則用來養蠶。民家與周圍的山林、農田共同構成傳統的山村生活景觀。',
       en: 'Shirakawa-go and Gokayama, in the mountains on the border of Gifu and Toyama Prefectures, comprise the villages of Ogimachi, Ainokura and Suganuma. Long isolated, their inhabitants lived by growing mulberry trees and raising silkworms.\n\nThe villages are known for gassho-style houses, whose steep thatched roofs shed heavy winter snow and whose large attics were used for silkworm rearing. Together with the surrounding forests and fields, they form a traditional mountain village landscape.',
@@ -372,8 +371,7 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準：文化廳 https://online.bunka.go.jp/special_content/hlink5
-    // 座標：https://www.wikidata.org/wiki/Q231140
-    // TODO: verify 座標
+    // 座標：原爆圓頂館，與 UNESCO 一致（https://www.wikidata.org/wiki/Q231140）
     id: 'hiroshima-peace-memorial',
     whcId: 775,
     name: {
@@ -385,10 +383,10 @@ export const heritageData: Heritage[] = [
       zh: '1945 年 8 月 6 日原子彈爆炸後，在爆炸中心附近保留下來的建築遺跡，傳達對和平的期盼。',
       en: 'The ruins of a building left standing near the hypocentre of the atomic bomb of 6 August 1945, preserved as a symbol of hope for peace.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
-      zh: '原爆圓頂館原為 1915 年啟用的廣島縣產業獎勵館。1945 年 8 月 6 日，人類史上第一顆用於實戰的原子彈在廣島上空爆炸，這棟建築位於爆炸中心附近，卻沒有完全倒塌，保留了原爆當時的樣貌。\n\n它作為和平紀念碑保存至今，一方面提醒世人核子武器造成的毀滅，一方面象徵對永久和平的祈願。',
-      en: 'The Genbaku Dome was the Hiroshima Prefectural Industrial Promotion Hall, opened in 1915. When the first atomic bomb used in war exploded over Hiroshima on 6 August 1945, this building near the hypocentre was not completely destroyed, and it has been kept as it stood after the blast.\n\nPreserved as a peace memorial, it is a reminder of the destruction caused by nuclear weapons and a symbol of the hope for lasting peace.',
+      zh: '原爆圓頂館原為 1915 年開館的廣島縣商業陳列所，1933 年改稱廣島縣產業獎勵館。1945 年 8 月 6 日，人類史上第一顆用於實戰的原子彈在廣島上空爆炸，這棟建築位於爆炸中心附近，卻沒有完全倒塌，保留了原爆當時的樣貌。\n\n它作為和平紀念碑保存至今，一方面提醒世人核子武器造成的毀滅，一方面象徵對永久和平的祈願。',
+      en: 'The Genbaku Dome opened in 1915 as the Hiroshima Prefectural Commercial Exhibition Hall and was renamed the Hiroshima Prefectural Industrial Promotion Hall in 1933. When the first atomic bomb used in war exploded over Hiroshima on 6 August 1945, this building near the hypocentre was not completely destroyed, and it has been kept as it stood after the blast.\n\nPreserved as a peace memorial, it is a reminder of the destruction caused by nuclear weapons and a symbol of the hope for lasting peace.',
     },
     category: 'cultural',
     region: 'main',
@@ -412,8 +410,7 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準：文化廳 https://online.bunka.go.jp/special_content/hlink6
-    // 座標：https://www.wikidata.org/wiki/Q191763
-    // TODO: verify 座標
+    // 座標：嚴島神社社殿，與 Wikidata https://www.wikidata.org/wiki/Q191763 相距約 4 m，與 UNESCO 代表點相距約 0.44 km
     id: 'itsukushima',
     whcId: 776,
     name: { zh: '嚴島神社', en: 'Itsukushima Shinto Shrine', ja: '厳島神社' },
@@ -421,10 +418,10 @@ export const heritageData: Heritage[] = [
       zh: '位於廣島縣宮島，社殿與大鳥居建於海上，與背後的山林融為一體。',
       en: 'A shrine on Miyajima, Hiroshima Prefecture, whose halls and great torii gate stand over the sea against a backdrop of forested mountains.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
-      zh: '嚴島神社位於廣島灣的宮島上，自古以來整座島嶼本身就被視為聖地。現今社殿的格局源自 12 世紀平清盛的修建，雖然之後歷經重建，仍保留當時的建築樣式。\n\n社殿與海中的大鳥居建在潮間帶上，漲潮時彷彿浮在海面，與背後的彌山森林構成一體的景觀，展現人工建築與自然融為一體的日本美學。',
-      en: 'Itsukushima Shrine stands on Miyajima in Hiroshima Bay, an island long regarded as sacred in itself. The layout of its halls dates from rebuilding by Taira no Kiyomori in the 12th century, and later reconstructions have kept the original style.\n\nThe halls and the great torii gate are built over the tidal flats, so at high tide they seem to float on the sea. Framed by the forested slopes of Mount Misen, the shrine expresses a Japanese aesthetic in which architecture and nature form a single landscape.',
+      zh: '嚴島神社位於廣島灣的宮島上，自古以來整座島嶼本身就被視為聖地。現今社殿的格局源自 12 世紀平清盛的修建；現存社殿一般認為是 13 世紀重建，仍忠實保留 12 世紀的樣式。\n\n社殿與海中的大鳥居建在潮間帶上，漲潮時彷彿浮在海面，與背後的彌山森林構成一體的景觀，展現人工建築與自然融為一體的日本美學。',
+      en: 'Itsukushima Shrine stands on Miyajima in Hiroshima Bay, an island long regarded as sacred in itself. The layout of its halls dates from rebuilding by Taira no Kiyomori in the 12th century; the present halls are thought to have been rebuilt in the 13th century, faithfully keeping the 12th-century style.\n\nThe halls and the great torii gate are built over the tidal flats, so at high tide they seem to float on the sea. Framed by the forested slopes of Mount Misen, the shrine expresses a Japanese aesthetic in which architecture and nature form a single landscape.',
     },
     category: 'cultural',
     region: 'main',
@@ -449,8 +446,8 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlink7
-    // 座標：https://www.wikidata.org/wiki/Q1055749
-    // TODO: verify 座標、構成資產的英文名稱（自行音譯）
+    // 座標：UNESCO 無單一代表座標（只列各構成資產），此為 Wikipedia 代表點（https://www.wikidata.org/wiki/Q1055749）
+    // 構成資產英文名稱：已與 UNESCO 核對；UNESCO 把春日大社與春日山原始林合併列名（7 個 ID），這裡依文化廳分列 8 處
     id: 'nara',
     whcId: 870,
     name: {
@@ -462,7 +459,7 @@ export const heritageData: Heritage[] = [
       zh: '奈良在 710 至 784 年間為日本首都，遺產包含東大寺等寺院、春日大社、平城宮跡與春日山原始林。',
       en: 'Monuments of Japan’s capital from 710 to 784, including Todai-ji and other temples, Kasuga-Taisha, the Nara Palace Site and the Kasugayama Primeval Forest.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '710 年至 784 年，奈良（平城京）是日本的首都，這段時期稱為奈良時代。當時日本積極吸收中國與朝鮮半島的文化，政治制度與佛教都有很大的發展。\n\n構成資產包括東大寺、興福寺、元興寺、藥師寺、唐招提寺五座寺院，以及春日大社、春日山原始林與平城宮跡。東大寺供奉巨大的盧舍那佛像；春日山原始林長期作為神域受到保護，至今仍保有原始森林的面貌。',
       en: 'From 710 to 784 Nara, then called Heijo-kyo, was the capital of Japan, a period known as the Nara period. Japan absorbed much from China and the Korean Peninsula at this time, and its political institutions and Buddhism developed greatly.\n\nThe property includes five temples, Todai-ji, Kofuku-ji, Gango-ji, Yakushi-ji and Toshodai-ji, together with Kasuga-Taisha, the Kasugayama Primeval Forest and the Nara Palace Site. Todai-ji houses a colossal statue of the Vairocana Buddha, and the Kasugayama forest, long protected as sacred ground, remains a primeval forest today.',
@@ -499,8 +496,9 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlink8
-    // 座標：https://www.wikidata.org/wiki/Q1063133（另有一組 36.7565, 139.5994）
-    // TODO: verify 座標、構成資產的英文名稱（自行音譯）
+    // 座標：與 UNESCO 代表點一致（https://www.wikidata.org/wiki/Q1063133）；另一組常見代表點 36.7565, 139.5994 相距約 1.41 km，不是抄錯
+    // 構成資產英文名稱：已與 UNESCO 核對
+    // 構成資產數量：「日光山內」依文化廳列為第 4 處（已決定保留）；UNESCO 只列二荒山神社、東照宮、輪王寺
     id: 'nikko',
     whcId: 913,
     name: { zh: '日光的神社與寺院', en: 'Shrines and Temples of Nikko', ja: '日光の社寺' },
@@ -508,7 +506,7 @@ export const heritageData: Heritage[] = [
       zh: '位於栃木縣日光市，包含祭祀德川家康的東照宮、二荒山神社與輪王寺，以及周圍的山林。',
       en: 'Tosho-gu, dedicated to Tokugawa Ieyasu, with Futarasan-jinja, Rinno-ji and their surrounding forest in Nikko, Tochigi Prefecture.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '日光位於栃木縣，自 8 世紀起就是山岳信仰的聖地，神道與佛教的建築在此長期共存，建築配置也反映了人與自然關係的信仰觀。\n\n構成資產包括二荒山神社、東照宮、輪王寺的 100 多棟建築，以及周圍的山林景觀。東照宮於 17 世紀為祭祀江戶幕府首任將軍德川家康而建，華麗的雕刻與色彩（包括著名的「三猿」）代表了江戶時代建築與裝飾藝術的精華。',
       en: 'Nikko in Tochigi Prefecture has been a sacred mountain site since the 8th century, where Shinto and Buddhist buildings have long stood side by side in a layout that reflects beliefs about people and nature.\n\nThe property covers more than a hundred buildings of Futarasan-jinja, Tosho-gu and Rinno-ji and their forested setting. Tosho-gu was built in the 17th century to enshrine Tokugawa Ieyasu, the first Tokugawa shogun, and its lavish carvings and colours, including the famous three wise monkeys, are masterpieces of Edo-period architecture and decoration.',
@@ -540,9 +538,8 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlink9
-    // 座標：https://www.wikidata.org/wiki/Q1333330
-    // 構成資產英文名稱：英文 Wikipedia 同名條目
-    // TODO: verify 座標、構成資產的英文名稱
+    // 座標：UNESCO 無單一代表座標（只列各構成資產），此為 Wikipedia 代表點（https://www.wikidata.org/wiki/Q1333330）
+    // 構成資產英文名稱：已與 UNESCO 核對；城跡統一寫 Castle Site（UNESCO 作 -jo site）
     id: 'ryukyu-gusuku',
     whcId: 972,
     name: {
@@ -554,7 +551,7 @@ export const heritageData: Heritage[] = [
       zh: '沖繩縣的九處遺跡，包含首里城等城堡遺跡、陵墓、庭園與聖地，呈現琉球王國的獨特文化。',
       en: 'Nine sites in Okinawa Prefecture, including Shuri Castle and other castle ruins, a mausoleum, a garden and sacred places that reflect the culture of the Ryukyu Kingdom.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '12 世紀至 17 世紀間，琉球群島從各地豪族割據，逐漸統一為琉球王國，並與日本、中國、朝鮮及東南亞往來貿易，發展出融合各地影響的獨特文化。\n\n「御城（Gusuku）」是以石牆圍成的城堡，構成資產包括首里城跡、今歸仁城跡等五處城跡，以及王室陵墓玉陵、王家庭園識名園與聖地齋場御嶽等共九處。這些遺跡至今仍是當地信仰的場所。',
       en: 'Between the 12th and 17th centuries, the Ryukyu Islands developed from rival local lordships into the unified Kingdom of Ryukyu, which traded with Japan, China, Korea and South-East Asia and developed a distinctive culture shaped by all of them.\n\nGusuku are castles enclosed by stone walls. The nine component parts include five castle sites, among them Shuri and Nakijin, the royal mausoleum of Tamaudun, the royal garden of Shikinaen and the sacred site of Sefa-utaki. Many remain places of worship today.',
@@ -591,9 +588,9 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlinkA
-    // 座標：https://www.wikidata.org/wiki/Q611345
-    // 構成資產英文名稱：英文 Wikipedia 同名條目
-    // TODO: verify 座標、構成資產的英文名稱
+    // 座標：與 UNESCO 代表點一致（https://www.wikidata.org/wiki/Q611345）
+    // 構成資產英文名稱：已與 UNESCO 核對；神社統一寫 -jinja，與 UNESCO 和本檔其他遺產一致；
+    // 吉野山、那智大瀑布沿用通行英文 Mount Yoshino、Nachi Falls（UNESCO 作 Yoshinoyama、Nachi no Otaki）
     id: 'kii-mountain-range',
     whcId: 1142,
     name: {
@@ -605,10 +602,10 @@ export const heritageData: Heritage[] = [
       zh: '橫跨和歌山、奈良、三重三縣，由吉野・大峯、熊野三山、高野山三大靈場與相連的參拜道組成。',
       en: 'Three sacred areas, Yoshino and Omine, Kumano Sanzan and Koyasan, and the pilgrimage routes linking them across Wakayama, Nara and Mie Prefectures.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
-      zh: '紀伊山地橫跨和歌山、奈良、三重三縣，自古被視為神靈居住的聖地，形成了吉野・大峯、熊野三山與高野山三大靈場，分別與修驗道、神佛融合的熊野信仰及真言密教密切相關。\n\n連結各靈場的參拜道穿越深山，一千多年來吸引上至天皇、下至庶民的人前來朝聖。其中熊野古道至今仍是熱門的健行路線，這也是少數以「道路」為主要構成資產的世界遺產。',
-      en: 'The Kii Mountains, spanning Wakayama, Nara and Mie Prefectures, have long been revered as the dwelling place of the gods. Three sacred sites developed here: Yoshino and Omine, associated with Shugendo; the Kumano Sanzan, which blend Shinto and Buddhism; and Koyasan, the centre of Shingon Buddhism.\n\nPilgrimage routes through the mountains connect these sites and have drawn pilgrims, from emperors to commoners, for more than a thousand years. The Kumano Kodo remains a popular trail today, and the property is one of the few World Heritage sites centred on routes.',
+      zh: '紀伊山地橫跨和歌山、奈良、三重三縣，自古被視為神靈居住的聖地，形成了吉野・大峯、熊野三山與高野山三大靈場，分別與修驗道、神佛融合的熊野信仰及真言密教密切相關。\n\n連結各靈場的參拜道穿越深山，自 11、12 世紀起吸引上至天皇、下至庶民的人前來朝聖。其中熊野古道至今仍是熱門的健行路線，這也是少數以「道路」為主要構成資產的世界遺產。',
+      en: 'The Kii Mountains, spanning Wakayama, Nara and Mie Prefectures, have long been revered as the dwelling place of the gods. Three sacred sites developed here: Yoshino and Omine, associated with Shugendo; the Kumano Sanzan, which blend Shinto and Buddhism; and Koyasan, the centre of Shingon Buddhism.\n\nPilgrimage routes through the mountains connect these sites and have drawn pilgrims, from emperors to commoners, since the 11th and 12th centuries. The Kumano Kodo remains a popular trail today, and the property is one of the few World Heritage sites centred on routes.',
     },
     category: 'cultural',
     region: 'main',
@@ -618,10 +615,10 @@ export const heritageData: Heritage[] = [
     criteria: ['ii', 'iii', 'iv', 'vi'],
     components: toComponents([
       ['吉野山', 'Mount Yoshino', '吉野山'],
-      ['吉野水分神社', 'Yoshino Mikumari Shrine', '吉野水分神社'],
-      ['金峯神社', 'Kimpu Shrine', '金峯神社'],
+      ['吉野水分神社', 'Yoshino Mikumari-jinja', '吉野水分神社'],
+      ['金峯神社', 'Kimpu-jinja', '金峯神社'],
       ['金峯山寺', 'Kimpusen-ji', '金峯山寺'],
-      ['吉水神社', 'Yoshimizu Shrine', '吉水神社'],
+      ['吉水神社', 'Yoshimizu-jinja', '吉水神社'],
       ['大峰山寺', 'Ominesan-ji', '大峰山寺'],
       ['熊野本宮大社', 'Kumano Hongu Taisha', '熊野本宮大社'],
       ['熊野速玉大社', 'Kumano Hayatama Taisha', '熊野速玉大社'],
@@ -630,10 +627,10 @@ export const heritageData: Heritage[] = [
       ['那智大瀑布', 'Nachi Falls', '那智大滝'],
       ['那智原始林', 'Nachi Primeval Forest', '那智原始林'],
       ['補陀洛山寺', 'Fudarakusan-ji', '補陀洛山寺'],
-      ['丹生都比賣神社', 'Niutsuhime Shrine', '丹生都比売神社'],
+      ['丹生都比賣神社', 'Niutsuhime-jinja', '丹生都比売神社'],
       ['金剛峯寺', 'Kongobu-ji', '金剛峯寺'],
       ['慈尊院', 'Jison-in', '慈尊院'],
-      ['丹生官省符神社', 'Niukanshofu Shrine', '丹生官省符神社'],
+      ['丹生官省符神社', 'Niukanshofu-jinja', '丹生官省符神社'],
       ['大峯奧驅道', 'Omine Okugakemichi', '大峯奥駈道'],
       ['熊野參拜道中邊路', 'Kumano Sankeimichi Nakahechi', '熊野参詣道中辺路'],
       ['熊野參拜道小邊路', 'Kumano Sankeimichi Kohechi', '熊野参詣道小辺路'],
@@ -656,8 +653,8 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlinkB
-    // 座標、構成資產英文名稱：https://en.wikipedia.org/wiki/Iwami_Ginzan_Silver_Mine
-    // TODO: verify 座標、構成資產的英文名稱
+    // 座標：與 UNESCO 代表點一致（https://en.wikipedia.org/wiki/Iwami_Ginzan_Silver_Mine）
+    // 構成資產英文名稱：已與 UNESCO 核對
     id: 'iwami-ginzan',
     whcId: 1246,
     name: {
@@ -669,7 +666,7 @@ export const heritageData: Heritage[] = [
       zh: '位於島根縣大田市，是 16 至 20 世紀開採的大型銀礦，保存了礦山、聚落、街道與港口。',
       en: 'A large silver mine in Oda, Shimane Prefecture, worked from the 16th to the 20th century, preserved with its mining settlements, transport routes and ports.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '石見銀山位於島根縣大田市，從 16 世紀開採到 20 世紀。16 至 17 世紀時，日本是世界主要的產銀國之一，石見銀山是其中最重要的產地，大量白銀流通到亞洲與歐洲，促進了東西方的貿易。\n\n這裡以人力的小規模開採為主，保存了礦坑、冶煉遺跡、礦工聚落，以及運送白銀的街道與港口。開採時大量植林，礦山周圍的森林因此得以保留，被評為與自然共存的礦山遺跡。',
       en: 'Iwami Ginzan in Oda, Shimane Prefecture, was mined from the 16th to the 20th century. In the 16th and 17th centuries Japan was one of the world’s leading silver producers, and Iwami Ginzan was its most important mine; its silver flowed to Asia and Europe and stimulated trade between East and West.\n\nMining here relied on small-scale manual labour, and the property preserves mine shafts, smelting sites, mining villages and the roads and ports used to ship the silver. Because the surrounding forests were managed and replanted, the site is valued as a mine that coexisted with nature.',
@@ -715,9 +712,10 @@ export const heritageData: Heritage[] = [
     unescoUrl: 'https://whc.unesco.org/en/list/1246',
   },
   {
-    // 基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlinkC（該頁登錄年寫 2013，與其他來源不同）
-    // 登錄年、座標：https://en.wikipedia.org/wiki/Historic_Monuments_and_Sites_of_Hiraizumi
-    // TODO: verify 登錄年、座標、構成資產的英文名稱（自行音譯）
+    // 基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlinkC
+    // 登錄年：UNESCO 為 2011（https://whc.unesco.org/en/statesparties/jp）；文化廳該頁頁首寫 2011、下方欄位寫 2013，2013 應為誤植
+    // 座標：中尊寺一帶的代表點，與 UNESCO 一致
+    // 構成資產英文名稱：「跡」統一譯為 Site（UNESCO 作 site）
     id: 'hiraizumi',
     whcId: 1277,
     name: {
@@ -729,7 +727,7 @@ export const heritageData: Heritage[] = [
       zh: '位於岩手縣平泉町，是 11、12 世紀奧州藤原氏的據點，以寺院與庭園在現世展現佛教淨土。',
       en: 'The 11th- and 12th-century seat of the Northern Fujiwara in Iwate Prefecture, whose temples and gardens express the Buddhist Pure Land on earth.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '平泉位於岩手縣，11 世紀末至 12 世紀是奧州藤原氏的根據地，靠著豐富的黃金與貿易繁榮一時，規模足以與京都匹敵。1189 年藤原氏滅亡後，平泉逐漸沒落。\n\n奧州藤原氏篤信淨土思想，希望在現世建立佛國淨土。構成資產包括中尊寺、毛越寺、觀自在王院跡、無量光院跡與金雞山，其中中尊寺金色堂全堂貼滿金箔，是這段歷史最具代表性的建築。',
       en: 'Hiraizumi in Iwate Prefecture was the seat of the Northern Fujiwara clan in the late 11th and 12th centuries. Rich in gold and trade, it rivalled Kyoto, but it declined after the clan fell in 1189.\n\nThe Northern Fujiwara sought to create the Buddhist Pure Land on earth. The component parts are Chuson-ji, Motsu-ji, the Kanjizaio-in and Muryoko-in sites and Mount Kinkeisan; Chuson-ji’s Konjiki-do, covered entirely in gold leaf, is the most famous building of the era.',
@@ -743,8 +741,8 @@ export const heritageData: Heritage[] = [
     components: toComponents([
       ['中尊寺', 'Chuson-ji', '中尊寺'],
       ['毛越寺', 'Motsu-ji', '毛越寺'],
-      ['觀自在王院跡', 'Kanjizaio-in Ato', '観自在王院跡'],
-      ['無量光院跡', 'Muryoko-in Ato', '無量光院跡'],
+      ['觀自在王院跡', 'Kanjizaio-in Site', '観自在王院跡'],
+      ['無量光院跡', 'Muryoko-in Site', '無量光院跡'],
       ['金雞山', 'Mount Kinkeisan', '金鶏山'],
     ]),
     // 圖片來源：https://commons.wikimedia.org/wiki/File:230728_Motsuji_Hiraizumi_Iwate_pref_Japan04s3.jpg
@@ -762,9 +760,8 @@ export const heritageData: Heritage[] = [
     unescoUrl: 'https://whc.unesco.org/en/list/1277',
   },
   {
-    // 登錄年、基準：https://www.wikidata.org/wiki/Q13383295
+    // 登錄年、基準：與 UNESCO 一致（https://whc.unesco.org/en/statesparties/jp）
     // 座標：UNESCO 構成資產 1362-007「父島」N27°04′12″ E142°12′33″（使用者提供），換算為 27.07, 142.2092
-    // TODO: verify 登錄年、基準
     id: 'ogasawara',
     whcId: 1362,
     name: { zh: '小笠原國家公園', en: 'Ogasawara National Park', ja: '小笠原国立公園' },
@@ -772,10 +769,10 @@ export const heritageData: Heritage[] = [
       zh: '位於東京南方約 1,000 公里的太平洋上，從未與大陸相連，孕育出許多特有種生物。',
       en: 'Islands in the Pacific about 1,000 km south of Tokyo that were never joined to a continent and are home to many endemic species.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
-      zh: '小笠原群島位於東京南方約 1,000 公里的太平洋上，由 30 多座島嶼組成。這些島嶼從未與大陸相連，生物只能跨海抵達，因此演化出大量特有種。\n\n島上可以看到陸生蝸牛等生物在不同環境中分化出多種物種的過程，是研究演化的重要場所。小笠原大蝙蝠等瀕危物種棲息於此，周邊海域也有鯨豚與珊瑚。',
-      en: 'The Ogasawara Islands, a group of more than 30 islands, lie in the Pacific about 1,000 km south of Tokyo. They have never been connected to a continent, so living things could only arrive across the sea, and many endemic species evolved here.\n\nLand snails and other groups show how species diversify into different habitats, making the islands an important place for the study of evolution. They are home to endangered species such as the Bonin flying fox, and whales, dolphins and corals live in the surrounding waters.',
+      zh: '小笠原群島位於東京南方約 1,000 公里的太平洋上，由約 30 座島嶼組成。這些島嶼從未與大陸相連，生物只能跨海抵達，因此演化出大量特有種。\n\n島上可以看到陸生蝸牛等生物在不同環境中分化出多種物種的過程，是研究演化的重要場所。小笠原大蝙蝠等瀕危物種棲息於此，周邊海域也有鯨豚與珊瑚。',
+      en: 'The Ogasawara Islands, a group of about 30 islands, lie in the Pacific about 1,000 km south of Tokyo. They have never been connected to a continent, so living things could only arrive across the sea, and many endemic species evolved here.\n\nLand snails and other groups show how species diversify into different habitats, making the islands an important place for the study of evolution. They are home to endangered species such as the Bonin flying fox, and whales, dolphins and corals live in the surrounding waters.',
     },
     category: 'natural',
     region: 'ogasawara',
@@ -799,8 +796,9 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlinkD
-    // 座標：https://www.wikidata.org/wiki/Q16482294
-    // TODO: verify 座標、構成資產的英文名稱（自行音譯）
+    // 座標：富士山頂一帶，與 UNESCO 代表點一致（https://www.wikidata.org/wiki/Q16482294）
+    // 構成資產英文名稱：已與 UNESCO 核對；底拔池、鏡池沿用一般讀音 Sokonukeike、Kagamiike（UNESCO 作 Sokonashiike、Kagamikke），
+    // 胎內樹型沿用音譯 Tainai Jukei（UNESCO 英譯為 lava tree molds）
     id: 'fujisan',
     whcId: 1418,
     name: {
@@ -812,10 +810,10 @@ export const heritageData: Heritage[] = [
       zh: '橫跨靜岡縣與山梨縣、標高 3,776 公尺的火山，自古是信仰的聖地，也是浮世繪等藝術的靈感來源。',
       en: 'A 3,776 m volcano on the border of Shizuoka and Yamanashi Prefectures, long revered as a sacred place and a source of inspiration for art such as woodblock prints.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
-      zh: '富士山位於靜岡縣與山梨縣交界，標高 3,776 公尺，是日本最高峰。近乎完美的圓錐形山體自古就是信仰的對象，人們相信山中住著神靈，並發展出登山參拜的富士信仰。\n\n富士山也是葛飾北齋《富嶽三十六景》等浮世繪的重要題材，並透過這些作品影響了西方藝術。登錄範圍包括山頂的信仰遺跡、登山道、淺間神社、富士五湖與三保松原等 25 處構成資產。',
-      en: 'Mount Fuji, on the border of Shizuoka and Yamanashi Prefectures, is Japan’s highest peak at 3,776 m. Its almost perfect cone has been an object of worship since ancient times, giving rise to a tradition of climbing the mountain as a pilgrimage.\n\nFuji is also a central subject of woodblock prints such as Katsushika Hokusai’s Thirty-six Views of Mount Fuji, which influenced Western art. The 25 component parts include the summit’s sacred sites, climbing routes, Sengen shrines, the Fuji Five Lakes and the Miho no Matsubara pine grove.',
+      zh: '富士山位於靜岡縣與山梨縣交界，標高 3,776 公尺，是日本最高峰。近乎完美的圓錐形山體自古就是信仰的對象，人們相信山中住著神靈，並發展出登山參拜的富士信仰。\n\n富士山也是葛飾北齋《富嶽三十六景》等浮世繪的重要題材，並透過這些作品影響了西方藝術。登錄範圍包括山頂的信仰遺跡、登山道、淺間神社、山中湖與河口湖、三保松原等 25 處構成資產。',
+      en: 'Mount Fuji, on the border of Shizuoka and Yamanashi Prefectures, is Japan’s highest peak at 3,776 m. Its almost perfect cone has been an object of worship since ancient times, giving rise to a tradition of climbing the mountain as a pilgrimage.\n\nFuji is also a central subject of woodblock prints such as Katsushika Hokusai’s Thirty-six Views of Mount Fuji, which influenced Western art. The 25 component parts include the summit’s sacred sites, climbing routes, Sengen shrines, Lakes Yamanakako and Kawaguchiko, and the Miho no Matsubara pine grove.',
     },
     category: 'cultural',
     region: 'main',
@@ -874,8 +872,8 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlinkE
-    // 座標：https://en.wikipedia.org/wiki/Tomioka_Silk_Mill
-    // TODO: verify 座標、構成資產的英文名稱（自行音譯）
+    // 座標：構成資產 001 富岡製絲場，與 UNESCO 一致（https://en.wikipedia.org/wiki/Tomioka_Silk_Mill）
+    // 構成資產英文名稱：4 處皆與 UNESCO 一致
     id: 'tomioka-silk-mill',
     whcId: 1449,
     name: {
@@ -887,7 +885,7 @@ export const heritageData: Heritage[] = [
       zh: '位於群馬縣，是明治初期引進法國技術設立的製絲場與相關養蠶設施，見證日本生絲產業的近代化。',
       en: 'A silk mill in Gunma Prefecture set up with French technology in the early Meiji era, and related silkworm-raising sites, showing the modernisation of Japan’s raw silk industry.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '富岡製絲場位於群馬縣富岡市，是明治政府於 1872 年引進法國技術與設備設立的官營模範工廠，目的是提升日本生絲的品質與產量。\n\n構成資產還包括改良養蠶方法的田島彌平舊宅、傳授養蠶技術的高山社跡，以及利用天然冷風保存蠶種的荒船風穴。這些設施協助日本成為世界主要的生絲出口國，也見證了日本近代化的開端。',
       en: 'Tomioka Silk Mill in Gunma Prefecture was founded by the Meiji government in 1872 as a model factory equipped with French technology and machinery, to raise the quality and quantity of Japanese raw silk.\n\nThe property also includes the Tajima Yahei Sericulture Farm, which improved silkworm rearing, the Takayama-sha school, which taught it, and the Arafune Cold Storage, which used naturally cool air to store silkworm eggs. Together they helped make Japan a leading exporter of raw silk and mark the beginning of its modernisation.',
@@ -920,9 +918,8 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlinkF
-    // 座標：英文 Wikipedia 同名條目（構成資產 001 萩反射爐，其餘分散在各縣）
-    // 構成資產英文名稱：英文 Wikipedia 同名條目
-    // TODO: verify 座標、構成資產的英文名稱
+    // 座標：UNESCO 構成資產 001 萩反射爐（34.428056, 131.418333），其餘構成資產分散在各縣
+    // 構成資產英文名稱：已與 UNESCO 核對；不加 UNESCO 的區域前綴；舊集成館保留 Former，與中日文「舊／旧」對應
     id: 'meiji-industrial-revolution',
     whcId: 1484,
     name: {
@@ -934,15 +931,15 @@ export const heritageData: Heritage[] = [
       zh: '分布在日本各地的 23 處構成資產，見證 19 世紀中葉至 20 世紀初日本引進西方技術、快速工業化的過程。',
       en: 'Twenty-three component parts across Japan that show how the country adopted Western technology and industrialised rapidly from the mid-19th to the early 20th century.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '這項遺產由分布在山口、鹿兒島、靜岡、岩手、佐賀、長崎、熊本、福岡八縣的 23 處構成資產組成，記錄 19 世紀中葉至 20 世紀初，日本在製鐵製鋼、造船與煤礦等產業快速工業化的過程。日本在約半個世紀內從引進西方技術走向自主的重工業，是西方以外第一個成功工業化的國家。\n\n構成資產包括萩反射爐、長崎的哥拉巴住宅與端島煤礦（軍艦島）、八幡製鐵所等。部分設施在第二次世界大戰期間曾有來自朝鮮半島等地的人違反本人意願被迫勞動，世界遺產委員會要求日本完整說明這段歷史。',
       en: 'This property consists of 23 component parts in eight prefectures, Yamaguchi, Kagoshima, Shizuoka, Iwate, Saga, Nagasaki, Kumamoto and Fukuoka, recording Japan’s rapid industrialisation in iron and steel, shipbuilding and coal mining from the mid-19th to the early 20th century. Within about half a century Japan went from importing Western technology to running its own heavy industry, becoming the first non-Western country to industrialise successfully.\n\nThe component parts include the Hagi Reverberatory Furnace, Glover House and Hashima Coal Mine (Battleship Island) in Nagasaki, and the Imperial Steel Works at Yawata. During the Second World War, people from the Korean Peninsula and elsewhere were brought to some of these sites and forced to work against their will, and the World Heritage Committee has asked Japan to present this history in full.',
     },
     category: 'cultural',
     region: 'main',
-    lat: 34.430556,
-    lng: 131.412222,
+    lat: 34.428056,
+    lng: 131.418333,
     inscribedYear: 2015,
     criteria: ['ii', 'iv'],
     components: toComponents([
@@ -989,9 +986,8 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準：文化廳 https://online.bunka.go.jp/special_content/hlinkG
-    // 座標：https://www.wikidata.org/wiki/Q1362629（國立西洋美術館）
+    // 座標：國立西洋美術館，與 UNESCO 一致（https://www.wikidata.org/wiki/Q1362629）
     // 跨國遺產，構成資產只列日本的 1 處
-    // TODO: verify 座標
     id: 'le-corbusier',
     whcId: 1321,
     name: {
@@ -1003,10 +999,10 @@ export const heritageData: Heritage[] = [
       zh: '由法國、日本等七國共有的跨國遺產，日本的構成資產是東京上野的國立西洋美術館。',
       en: 'A transnational property shared by seven countries, represented in Japan by the National Museum of Western Art in Ueno, Tokyo.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
-      zh: '這是由法國、瑞士、比利時、德國、阿根廷、印度與日本七國共同登錄的跨國遺產，收錄現代主義建築大師勒・柯比意的 17 件作品，展現 20 世紀建築回應社會變化的新手法。\n\n日本的構成資產是東京上野公園的國立西洋美術館本館，由柯比意設計、1959 年完工，是他在東亞唯一的作品。建築採用「無限成長美術館」的構想，以螺旋狀的參觀動線設計，具體呈現了他的建築理念。',
-      en: 'This transnational property, shared by France, Switzerland, Belgium, Germany, Argentina, India and Japan, brings together 17 works by Le Corbusier, a leading figure of modernist architecture, showing new approaches to the needs of 20th-century society.\n\nIts component in Japan is the main building of the National Museum of Western Art in Ueno Park, Tokyo, designed by Le Corbusier and completed in 1959, his only work in East Asia. Based on his idea of a “museum of unlimited growth”, it leads visitors along a spiral route.',
+      zh: '這是由法國、瑞士、比利時、德國、阿根廷、印度與日本七國共同登錄的跨國遺產，收錄現代主義建築大師勒・柯比意的 17 件作品，展現 20 世紀建築回應社會變化的新手法。\n\n日本的構成資產是東京上野公園的國立西洋美術館本館，由柯比意設計、1959 年完工，是他在日本唯一的作品。建築採用「無限成長美術館」的構想，以螺旋狀的參觀動線設計，具體呈現了他的建築理念。',
+      en: 'This transnational property, shared by France, Switzerland, Belgium, Germany, Argentina, India and Japan, brings together 17 works by Le Corbusier, a leading figure of modernist architecture, showing new approaches to the needs of 20th-century society.\n\nIts component in Japan is the main building of the National Museum of Western Art in Ueno Park, Tokyo, designed by Le Corbusier and completed in 1959, his only work in Japan. Based on his idea of a “museum of unlimited growth”, it leads visitors along a spiral route.',
     },
     category: 'cultural',
     region: 'main',
@@ -1046,10 +1042,10 @@ export const heritageData: Heritage[] = [
       zh: '位於福岡縣外海的沖之島，4 至 9 世紀曾舉行祈求航海安全的祭祀，至今仍被視為聖地。',
       en: 'An island off Fukuoka Prefecture where rituals for safe voyages were held from the 4th to the 9th century, still revered as sacred, with related sites on Kyushu.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
-      zh: '沖之島位於九州與朝鮮半島之間的海上。4 世紀至 9 世紀間，人們在島上舉行祈求航海安全與對外交流順利的祭祀，留下約 8 萬件奉獻品，許多被指定為國寶，因此有「海上正倉院」之稱。\n\n沖之島本身被視為神明的化身，至今仍禁止一般人登島。構成資產還包括宗像大社的沖津宮、中津宮、邊津宮與新原・奴山古墳群，呈現從古代延續至今的信仰傳統。',
-      en: 'Okinoshima lies in the sea between Kyushu and the Korean Peninsula. From the 4th to the 9th century, rituals for safe voyages and good relations overseas were held on the island, leaving some 80,000 votive offerings, many now designated National Treasures.\n\nThe island itself is worshipped as a deity and remains closed to the general public. The property also includes the Okitsu-miya, Nakatsu-miya and Hetsu-miya of Munakata Taisha and the Shimbaru-Nuyama tomb group, showing a living tradition of worship that continues today.',
+      zh: '沖之島位於九州與朝鮮半島之間的海上。4 世紀至 9 世紀間，人們在島上舉行祈求航海安全與對外交流順利的祭祀，留下約 8 萬件奉獻品，已一括指定為國寶，因此有「海上正倉院」之稱。\n\n沖之島本身被視為神明的化身，至今仍禁止一般人登島。構成資產還包括宗像大社的沖津宮、中津宮、邊津宮與新原・奴山古墳群，呈現從古代延續至今的信仰傳統。',
+      en: 'Okinoshima lies in the sea between Kyushu and the Korean Peninsula. From the 4th to the 9th century, rituals for safe voyages and good relations overseas were held on the island, leaving some 80,000 votive offerings, designated together as National Treasures.\n\nThe island itself is worshipped as a deity and remains closed to the general public. The property also includes the Okitsu-miya, Nakatsu-miya and Hetsu-miya of Munakata Taisha and the Shimbaru-Nuyama tomb group, showing a living tradition of worship that continues today.',
     },
     category: 'cultural',
     region: 'main',
@@ -1084,9 +1080,8 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlinkI（平戶 2 處在該頁合併記載，這裡分開列）
-    // 座標：https://www.wikidata.org/wiki/Q93643
-    // 構成資產英文名稱：英文 Wikipedia 同名條目
-    // TODO: verify 座標、構成資產的英文名稱
+    // 座標：整體代表點，與 UNESCO 一致（https://www.wikidata.org/wiki/Q93643）
+    // 構成資產英文名稱：12 處皆與 UNESCO 一致
     id: 'hidden-christian-sites',
     whcId: 1495,
     name: {
@@ -1098,7 +1093,7 @@ export const heritageData: Heritage[] = [
       zh: '位於長崎縣與熊本縣的 12 處構成資產，見證 17 至 19 世紀禁教時期，信徒暗中延續信仰的歷史。',
       en: 'Twelve component parts in Nagasaki and Kumamoto Prefectures that bear witness to communities who secretly kept their Christian faith while it was banned from the 17th to the 19th century.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '17 世紀至 19 世紀，江戶幕府禁止基督教。長崎與天草地區的信徒表面上信奉佛教或神道，暗中卻延續自己的信仰，被稱為「潛伏基督徒」。他們多半移居到偏遠的海島與海岸，形成獨特的信仰形式。\n\n12 處構成資產包括與島原之亂有關的原城跡、各地的聚落，以及 1865 年潛伏信徒向神父表明身分的大浦天主堂。1873 年禁令解除後，信仰重新公開，許多聚落也建起了教堂。',
       en: 'From the 17th to the 19th century Christianity was banned in Japan. In the Nagasaki and Amakusa regions, believers outwardly practised Buddhism or Shinto while secretly keeping their faith; many settled on remote islands and coasts and developed their own forms of worship.\n\nThe 12 component parts include the remains of Hara Castle, linked to the Shimabara Rebellion, the villages where these communities lived, and Oura Cathedral, where hidden Christians revealed their faith to a priest in 1865. After the ban was lifted in 1873, Christianity was practised openly again and many villages built churches.',
@@ -1151,8 +1146,9 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlinkJ
-    // 座標：https://www.wikidata.org/wiki/Q55524104（古市古墳群一帶）
-    // TODO: verify 座標、構成資產的英文名稱（自行音譯）
+    // 座標：偏古市古墳群一側的代表點，與 UNESCO 一致（https://www.wikidata.org/wiki/Q55524104）
+    // 構成資產英文名稱：已與 UNESCO 核對；UNESCO 為 45 個 component、共 49 座古墳，這裡逐座列出
+    // 淨元寺山古墳讀作「じょうがんじやま」（藤井寺市文化財地圖），英文為 Joganjiyama
     id: 'mozu-furuichi',
     whcId: 1593,
     name: {
@@ -1164,10 +1160,10 @@ export const heritageData: Heritage[] = [
       zh: '位於大阪府的 49 座古墳，包含日本最大的仁德天皇陵古墳，呈現古墳時代的社會階層與土木技術。',
       en: 'Forty-nine mounded tombs in Osaka Prefecture, including Japan’s largest, the Nintoku-tenno-ryo Kofun, reflecting the social hierarchy and engineering of the Kofun period.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
-      zh: '百舌鳥・古市古墳群位於大阪府堺市、羽曳野市與藤井寺市，由 4 世紀後半至 5 世紀後半建造的 49 座古墳組成。古墳的形狀有前方後圓墳、帆立貝形墳、圓墳與方墳，大小差異反映了當時的社會階層。\n\n其中仁德天皇陵古墳是日本規模最大的古墳。許多古墳周圍環繞著壕溝，墳丘上排列著陶製的埴輪，展現古代日本的土木技術與喪葬文化。',
-      en: 'The Mozu-Furuichi Kofun Group in Sakai, Habikino and Fujiidera, Osaka Prefecture, consists of 49 mounded tombs built from the late 4th to the late 5th century. Their keyhole, scallop, round and square shapes and their varied sizes reflect the social hierarchy of the time.\n\nThe Nintoku-tenno-ryo Kofun is the largest mounded tomb in Japan. Many of the tombs are surrounded by moats and were lined with clay haniwa figures, showing the engineering and funerary culture of ancient Japan.',
+      zh: '百舌鳥・古市古墳群位於大阪府堺市、羽曳野市與藤井寺市，由 4 世紀後半至 5 世紀後半建造的 49 座古墳組成。古墳的形狀有前方後圓墳、帆立貝形墳、圓墳與方墳，大小差異反映了當時的社會階層。\n\n其中仁德天皇陵古墳的墳丘長度為日本最大。許多古墳周圍環繞著壕溝，墳丘上排列著陶製的埴輪，展現古代日本的土木技術與喪葬文化。',
+      en: 'The Mozu-Furuichi Kofun Group in Sakai, Habikino and Fujiidera, Osaka Prefecture, consists of 49 mounded tombs built from the late 4th to the late 5th century. Their keyhole, scallop, round and square shapes and their varied sizes reflect the social hierarchy of the time.\n\nThe Nintoku-tenno-ryo Kofun has the longest mound of any tomb in Japan. Many of the tombs are surrounded by moats and were lined with clay haniwa figures, showing the engineering and funerary culture of ancient Japan.',
     },
     category: 'cultural',
     region: 'main',
@@ -1221,7 +1217,7 @@ export const heritageData: Heritage[] = [
       ['野中古墳', 'Nonaka Kofun', '野中古墳'],
       ['向墓山古墳', 'Mukohakayama Kofun', '向墓山古墳'],
       ['西馬塚古墳', 'Nishiumazuka Kofun', '西馬塚古墳'],
-      ['淨元寺山古墳', 'Jogenjiyama Kofun', '浄元寺山古墳'],
+      ['淨元寺山古墳', 'Joganjiyama Kofun', '浄元寺山古墳'],
       ['青山古墳', 'Aoyama Kofun', '青山古墳'],
       ['峯塚古墳', 'Minegazuka Kofun', '峯ヶ塚古墳'],
       ['白鳥陵古墳', 'Hakucho-ryo Kofun', '白鳥陵古墳'],
@@ -1241,8 +1237,8 @@ export const heritageData: Heritage[] = [
     unescoUrl: 'https://whc.unesco.org/en/list/1593',
   },
   {
-    // 登錄年、基準、座標：https://www.wikidata.org/wiki/Q11444847（座標在奄美大島）
-    // TODO: verify 登錄年、基準、座標
+    // 登錄年、基準：與 UNESCO 一致（https://whc.unesco.org/en/statesparties/jp）
+    // 座標：https://www.wikidata.org/wiki/Q11444847，以奄美大島的點代表 4 個島嶼，與 UNESCO 一致
     id: 'amami-okinawa',
     whcId: 1574,
     name: {
@@ -1254,7 +1250,7 @@ export const heritageData: Heritage[] = [
       zh: '橫跨鹿兒島縣與沖繩縣的亞熱帶森林，是奄美黑兔、沖繩秧雞、西表山貓等特有種的棲地。',
       en: 'Subtropical forests across Kagoshima and Okinawa Prefectures, home to endemic species such as the Amami rabbit, Okinawa rail and Iriomote cat.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，已核對，無數字或年代主張
     overview: {
       zh: '這項自然遺產包括鹿兒島縣的奄美大島、德之島，以及沖繩縣的沖繩島北部（山原）與西表島。這些島嶼在漫長的地質年代中與大陸分離，島上的生物因此各自演化。\n\n這裡的亞熱帶森林是奄美黑兔、沖繩秧雞、西表山貓等許多特有種與瀕危物種的棲地，生物多樣性極高，在全球保育上具有重要意義。',
       en: 'This natural property covers Amami-Oshima and Tokunoshima in Kagoshima Prefecture and the northern part of Okinawa Island (Yambaru) and Iriomote in Okinawa Prefecture. Separated from the mainland over long geological time, their wildlife evolved in isolation.\n\nTheir subtropical forests are home to many endemic and endangered species, such as the Amami rabbit, Okinawa rail and Iriomote cat, making them exceptionally rich in biodiversity and important for global conservation.',
@@ -1286,9 +1282,8 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlinkK
-    // 座標：https://www.wikidata.org/wiki/Q11402500（大平山元遺跡）
-    // 構成資產英文名稱：英文 Wikipedia 同名條目
-    // TODO: verify 座標、構成資產的英文名稱
+    // 座標：構成資產 001 大平山元遺跡，與 UNESCO 一致（https://www.wikidata.org/wiki/Q11402500）
+    // 構成資產英文名稱：已與 UNESCO 核對；貝塚依 UNESCO 寫 Site，與本筆其他貝塚一致
     id: 'jomon',
     whcId: 1632,
     name: {
@@ -1300,7 +1295,7 @@ export const heritageData: Heritage[] = [
       zh: '分布在北海道、青森、岩手與秋田的 17 處遺跡，呈現繩文時代以狩獵採集為生、卻長期定居的生活與精神文化。',
       en: 'Seventeen sites in Hokkaido, Aomori, Iwate and Akita that show the settled life and spiritual culture of the hunter-gatherer Jomon people.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '繩文時代約從 1 萬 5 千年前開始，延續了一萬多年。當時的人們以狩獵、採集與漁撈為生，卻能長期定居在同一個地方，並製作土器與土偶，這在世界上相當少見。\n\n17 處構成資產分布在北海道、青森、岩手與秋田，涵蓋聚落、貝塚與環狀列石等遺跡，例如大規模聚落三內丸山遺跡與大湯環狀列石，呈現定居生活從出現、發展到成熟的過程，以及當時的精神文化。',
       en: 'The Jomon period began about 15,000 years ago and lasted more than ten thousand years. Its people lived by hunting, gathering and fishing yet settled in one place for long periods and made pottery and clay figurines, a rare combination in world history.\n\nThe 17 component parts in Hokkaido, Aomori, Iwate and Akita include settlements, shell mounds and stone circles, such as the large Sannai Maruyama settlement and the Oyu Stone Circles, tracing how settled life began, developed and matured, together with its spiritual culture.',
@@ -1314,7 +1309,7 @@ export const heritageData: Heritage[] = [
     components: toComponents([
       ['大平山元遺跡', 'Odai Yamamoto Site', '大平山元遺跡'],
       ['垣之島遺跡', 'Kakinoshima Site', '垣ノ島遺跡'],
-      ['北黃金貝塚', 'Kitakogane Shell Mound', '北黄金貝塚'],
+      ['北黃金貝塚', 'Kitakogane Site', '北黄金貝塚'],
       ['田小屋野貝塚', 'Tagoyano Site', '田小屋野貝塚'],
       ['龜岡石器時代遺跡', 'Kamegaoka Burial Site', '亀ヶ岡石器時代遺跡'],
       ['二森貝塚', 'Futatsumori Site', '二ツ森貝塚'],
@@ -1346,8 +1341,9 @@ export const heritageData: Heritage[] = [
   },
   {
     // 登錄年、基準、構成資產：文化廳 https://online.bunka.go.jp/special_content/hlinkL
-    // 座標：https://www.wikidata.org/wiki/Q127378385
-    // TODO: verify 座標、構成資產的英文名稱（自行音譯）
+    // 座標：構成資產 002 相川地區，與 UNESCO 一致（https://www.wikidata.org/wiki/Q127378385）
+    // 構成資產名稱：英文依 UNESCO（Aikawa Gold and Silver Mine Area、Tsurushi Silver Mine），
+    // 中日文配合改為「相川金銀山」「鶴子銀山」，不採文化廳「相川鶴子金銀山－」的結構
     id: 'sado-gold-mines',
     whcId: 1698,
     name: { zh: '佐渡島的金山', en: 'Sado Island Gold Mines', ja: '佐渡島の金山' },
@@ -1355,7 +1351,7 @@ export const heritageData: Heritage[] = [
       zh: '位於新潟縣佐渡島，保存江戶時代以傳統手工技術採掘、生產金銀的礦山與聚落遺跡。',
       en: 'Mines and settlements on Sado Island, Niigata Prefecture, that preserve the traditional unmechanised gold and silver production of the Edo period.',
     },
-    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代 TODO: verify
+    // 詳細介紹：參考文化廳與 Wikipedia 改寫，數字與年代已與 UNESCO／文化廳核對
     overview: {
       zh: '佐渡島位於新潟縣外海。在江戶時代，島上的金銀礦山是幕府的重要財源，礦山運作了 250 年以上。\n\n構成資產包括以傳統砂金開採聞名的西三川砂金山，以及相川金銀山與鶴子銀山。在還沒有機械的時代，這裡以手工技術大規模生產金銀，形成獨特的礦山社會與文化。登錄時，日本承諾在當地展示包括朝鮮半島勞工在內的礦工生活歷史。',
       en: 'Sado Island lies off the coast of Niigata Prefecture. During the Edo period its gold and silver mines were an important source of revenue for the shogunate, and they operated for more than 250 years.\n\nThe component parts are the Nishimikawa placer gold mine and the Aikawa and Tsurushi gold and silver mines, where gold and silver were produced on a large scale by hand before mechanisation, creating a distinctive mining society and culture. At inscription, Japan committed to presenting the history of the miners on site, including workers from the Korean Peninsula.',
@@ -1368,16 +1364,8 @@ export const heritageData: Heritage[] = [
     criteria: ['iv'],
     components: toComponents([
       ['西三川砂金山', 'Nishimikawa Placer Gold Mine', '西三川砂金山'],
-      [
-        '相川鶴子金銀山－相川金銀山',
-        'Aikawa-Tsurushi Gold and Silver Mine: Aikawa',
-        '相川鶴子金銀山－相川金銀山',
-      ],
-      [
-        '相川鶴子金銀山－鶴子銀山',
-        'Aikawa-Tsurushi Gold and Silver Mine: Tsurushi',
-        '相川鶴子金銀山－鶴子銀山',
-      ],
+      ['相川金銀山', 'Aikawa Gold and Silver Mine Area', '相川金銀山'],
+      ['鶴子銀山', 'Tsurushi Silver Mine', '鶴子銀山'],
     ]),
     // 圖片來源：https://commons.wikimedia.org/wiki/File:Dohyu_no_Warito_ac_(3).jpg
     images: [
