@@ -1,4 +1,12 @@
 {
+  "app": {
+    "title": "日本世界遺產地圖"
+  },
+  "language": {
+    "label": "語言",
+    "zh": "中文",
+    "en": "English"
+  },
   "heritage": {
     "category": {
       "cultural": "文化遺產",

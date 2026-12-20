@@ -1,4 +1,12 @@
 {
+  "app": {
+    "title": "Japan World Heritage Map"
+  },
+  "language": {
+    "label": "Language",
+    "zh": "中文",
+    "en": "English"
+  },
   "heritage": {
     "category": {
       "cultural": "Cultural",

@@ -17,7 +17,7 @@ const props = defineProps<{
 
 defineEmits<{ viewDetails: [] }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localize = useLocalizedText()
 
 const CATEGORY_COLORS: Record<HeritageCategory, string> = {
@@ -44,9 +44,14 @@ function updatePosition() {
 }
 
 onMounted(updatePosition)
-watch(() => [props.heritage.id, props.anchor.x, props.anchor.y, props.bounds], updatePosition, {
-  flush: 'post',
-})
+// 切換語言會改變文字長度，也要重新定位
+watch(
+  () => [props.heritage.id, props.anchor.x, props.anchor.y, props.bounds, locale.value],
+  updatePosition,
+  {
+    flush: 'post',
+  },
+)
 </script>
 
 <template>
