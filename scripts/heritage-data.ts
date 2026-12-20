@@ -44,6 +44,8 @@ export const heritageData: Heritage[] = [
           'https://commons.wikimedia.org/wiki/File:140829_Track_Near_Furepe_Falls_Shiretoko_Hokkaido_Japan00s3.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/25_Shiretoko.png，縮成 192px WebP
+    illustration: '/illustrations/shiretoko.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1193',
   },
   {
@@ -79,6 +81,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sirakami_santi.JPG',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/24_Shirakami-Sanchi.png，縮成 192px WebP
+    illustration: '/illustrations/shirakami-sanchi.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/663',
   },
   {
@@ -145,6 +149,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kinkakuji_2004-09-21.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/03_Kinkaku-ji_Kyoto.png，縮成 192px WebP
+    illustration: '/illustrations/kyoto.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/688',
   },
   {
@@ -180,6 +186,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/02_Himeji_Castle.png，縮成 192px WebP
+    illustration: '/illustrations/himeji-jo.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/661',
   },
   {
@@ -245,6 +253,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Takamat1.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/22_Asuka-Fujiwara.png，縮成 192px WebP
+    illustration: '/illustrations/asuka-fujiwara.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1757',
   },
   {
@@ -287,6 +297,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Horyu-ji10s3200.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/01_Himeji_Castle.png（畫的是五重塔，用於法隆寺），縮成 192px WebP
+    illustration: '/illustrations/horyu-ji.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/660',
   },
   {
@@ -322,6 +334,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jomon_Sugi_07.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/23_Yakushima.png，縮成 192px WebP
+    illustration: '/illustrations/yakushima.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/662',
   },
   {
@@ -367,6 +381,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-g%C5%8D,_Gifu,_Japan.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/05_Shirakawa-go.png，縮成 192px WebP
+    illustration: '/illustrations/shirakawa-go-gokayama.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/734',
   },
   {
@@ -406,6 +422,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Genbaku_Dome04-r.JPG',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/06_Hiroshima_Atomic_Bomb_Dome.png，縮成 192px WebP
+    illustration: '/illustrations/hiroshima-peace-memorial.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/775',
   },
   {
@@ -442,6 +460,8 @@ export const heritageData: Heritage[] = [
           'https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E4%B8%8A%E3%81%AA%E3%82%8B%E5%8E%B3%E5%B3%B6%E7%A5%9E%E7%A4%BE%E3%81%AE%E9%B3%A5%E5%B1%85.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/07_Itsukushima_Shrine.png，縮成 192px WebP
+    illustration: '/illustrations/itsukushima.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/776',
   },
   {
@@ -492,6 +512,8 @@ export const heritageData: Heritage[] = [
           'https://commons.wikimedia.org/wiki/File:20100716_Nara_Todaiji_Golden_Hall_2285.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/04_Todai-ji_Nara.png，縮成 192px WebP
+    illustration: '/illustrations/nara.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/870',
   },
   {
@@ -534,6 +556,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Nikko_toshogu_shrine.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/08_Nikko_Toshogu.png，縮成 192px WebP
+    illustration: '/illustrations/nikko.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/913',
   },
   {
@@ -584,6 +608,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Naha_Shuri_Castle16s5s3200.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/09_Shuri_Castle_Ryukyu_Gusuku.png，縮成 192px WebP
+    illustration: '/illustrations/ryukyu-gusuku.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/972',
   },
   {
@@ -649,6 +675,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Danjogaran_Koyasan12n3200.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/10_Kumano_Kodo_Kii_Range.png，縮成 192px WebP
+    illustration: '/illustrations/kii-mountain-range.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1142',
   },
   {
@@ -709,6 +737,8 @@ export const heritageData: Heritage[] = [
           'https://commons.wikimedia.org/wiki/File:Shimizudani_Refinery_Ruins_at_Iwami_Ginzan_Silver_Mine_001.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/11_Iwami_Ginzan.png，縮成 192px WebP
+    illustration: '/illustrations/iwami-ginzan.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1246',
   },
   {
@@ -757,6 +787,8 @@ export const heritageData: Heritage[] = [
           'https://commons.wikimedia.org/wiki/File:230728_Motsuji_Hiraizumi_Iwate_pref_Japan04s3.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/12_Hiraizumi_Chuson-ji.png，縮成 192px WebP
+    illustration: '/illustrations/hiraizumi.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1277',
   },
   {
@@ -792,6 +824,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chichijima-retto.png',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/26_Ogasawara_Islands.png，縮成 192px WebP
+    illustration: '/illustrations/ogasawara.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1362',
   },
   {
@@ -868,6 +902,8 @@ export const heritageData: Heritage[] = [
           'https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/13_Mount_Fuji.png，縮成 192px WebP
+    illustration: '/illustrations/fujisan.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1418',
   },
   {
@@ -914,6 +950,8 @@ export const heritageData: Heritage[] = [
           'https://commons.wikimedia.org/wiki/File:%E5%AF%8C%E5%B2%A1%E8%A3%BD%E7%B3%B8%E5%A0%B4%E3%83%BB%E7%B9%B0%E7%B3%B8%E5%A0%B4.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/14_Tomioka_Silk_Mill.png，縮成 192px WebP
+    illustration: '/illustrations/tomioka-silk-mill.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1449',
   },
   {
@@ -982,6 +1020,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Battle-Ship_Island_Nagasaki_Japan.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/15_Hashima_Gunkanjima_Meiji_Sites.png，縮成 192px WebP
+    illustration: '/illustrations/meiji-industrial-revolution.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1484',
   },
   {
@@ -1025,6 +1065,8 @@ export const heritageData: Heritage[] = [
           'https://commons.wikimedia.org/wiki/File:National_museum_of_western_art05s3200.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/16_National_Museum_of_Western_Art.png，縮成 192px WebP
+    illustration: '/illustrations/le-corbusier.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1321',
   },
   {
@@ -1076,6 +1118,8 @@ export const heritageData: Heritage[] = [
           'https://commons.wikimedia.org/wiki/File:Honden_of_Munakata_Grand_Shrine_(Hetsu_Shrine).JPG',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/17_Okinoshima.png，縮成 192px WebP
+    illustration: '/illustrations/okinoshima.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1535',
   },
   {
@@ -1142,6 +1186,8 @@ export const heritageData: Heritage[] = [
           'https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_Oura.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/18_Oura_Cathedral_Nagasaki.png，縮成 192px WebP
+    illustration: '/illustrations/hidden-christian-sites.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1495',
   },
   {
@@ -1234,6 +1280,8 @@ export const heritageData: Heritage[] = [
           'https://commons.wikimedia.org/wiki/File:Mozu_Kofun_Group_Aerial_photograph_2007.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/19_Mozu-Furuichi_Kofun.png，縮成 192px WebP
+    illustration: '/illustrations/mozu-furuichi.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1593',
   },
   {
@@ -1278,6 +1326,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Amami_beach.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/27_Amami_Tokunoshima_Okinawa_Iriomote.png，縮成 192px WebP
+    illustration: '/illustrations/amami-okinawa.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1574',
   },
   {
@@ -1337,6 +1387,8 @@ export const heritageData: Heritage[] = [
           'https://commons.wikimedia.org/wiki/File:140913_Sannai-Maruyama_site_Aomori_Japan01bs6bs6.jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/20_Jomon_Prehistoric_Sites.png，縮成 192px WebP
+    illustration: '/illustrations/jomon.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1632',
   },
   {
@@ -1378,6 +1430,8 @@ export const heritageData: Heritage[] = [
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dohyu_no_Warito_ac_(3).jpg',
       },
     ],
+    // 插圖：使用者提供的 public/japan_world_heritage/21_Sado_Island_Gold_Mines.png，縮成 192px WebP
+    illustration: '/illustrations/sado-gold-mines.webp',
     unescoUrl: 'https://whc.unesco.org/en/list/1698',
   },
 ]

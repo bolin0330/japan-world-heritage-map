@@ -41,5 +41,7 @@ export interface Heritage {
   /** 構成資產；單一地點的遺產為空陣列。 */
   components: LocalizedText[]
   images: HeritageImage[]
+  /** 地圖上的插圖路徑（public/illustrations/ 下的 WebP），沒有時只顯示標點。 */
+  illustration?: string
   unescoUrl: string
 }

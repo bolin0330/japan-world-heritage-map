@@ -1,22 +1,34 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import HeritageDetailModal from './HeritageDetailModal.vue'
+import HeritageIllustration from './HeritageIllustration.vue'
 import HeritageMarker from './HeritageMarker.vue'
 import HeritageTooltip from './HeritageTooltip.vue'
 import { useElementSize } from '@/composables/useElementSize'
 import { useHeritages } from '@/composables/useHeritages'
+import { ILLUSTRATION_GAP, useIllustrationLayout } from '@/composables/useIllustrationLayout'
 import { useLocalizedText } from '@/composables/useLocalizedText'
 import { useMapZoom } from '@/composables/useMapZoom'
-import { useProjection } from '@/composables/useProjection'
+import { useProjection, type Rect } from '@/composables/useProjection'
 import { useHeritageStore } from '@/stores/heritage'
+
+const props = withDefaults(
+  defineProps<{
+    /** 地圖上被其他介面（例如左上角標題）蓋住的區域，插圖要避開，單位 px。 */
+    reserved?: Rect[]
+  }>(),
+  { reserved: () => [] },
+)
 
 const svg = ref<SVGSVGElement | null>(null)
 const size = useElementSize(svg)
-const { mainProjection, mainPaths, insets, project } = useProjection(size)
+const { mainProjection, mainPaths, graticule, insets, project } = useProjection(size)
 const { heritages } = useHeritages()
 const { transform } = useMapZoom(svg, size, mainProjection)
 const store = useHeritageStore()
 const localize = useLocalizedText()
+const { t } = useI18n()
 
 /** 詳情 Modal 顯示的遺產，由 store.selectedId 決定。 */
 const selectedHeritage = computed(
@@ -36,13 +48,39 @@ const markers = computed(() =>
 )
 const mainMarkers = computed(() => markers.value.filter((m) => m.heritage.region === 'main'))
 
+// 主地圖的插圖一律顯示，擁擠時拉遠並用引線連回標點；沖繩、小笠原框內的插圖只在 hover 時出現
+const { illustrationSize, boxes } = useIllustrationLayout(
+  computed(() => mainMarkers.value.filter(({ heritage }) => heritage.illustration)),
+  size,
+  computed(() => [...insets.value.map(({ rect }) => rect), ...props.reserved]),
+)
+const mainIllustrations = computed(() =>
+  mainMarkers.value.flatMap((marker) => {
+    const box = boxes.value.get(marker.id)
+    const href = marker.heritage.illustration
+    return box && href ? [{ ...marker, box, href }] : []
+  }),
+)
+
+/** tooltip 的寬度上限是 max-w-64（256px），用一半判斷插圖是否落在 tooltip 底下。 */
+const TOOLTIP_HALF_WIDTH = 128
+
 /** 顯示 tooltip 的標點；拖曳到畫面外時不顯示。 */
 const activeMarker = computed(() => {
   const marker = markers.value.find(({ id }) => id === store.activeId)
   if (!marker) return null
   const isVisible =
     marker.x >= 0 && marker.y >= 0 && marker.x <= size.value.width && marker.y <= size.value.height
-  return isVisible ? marker : null
+  if (!isVisible) return null
+  const isInset = marker.heritage.region !== 'main'
+  const box = isInset ? undefined : boxes.value.get(marker.id)
+  const illustration = marker.heritage.illustration
+  // tooltip 放在標點上方，要避開標點上方的插圖，hover 時插圖才看得到
+  let top = marker.y - ILLUSTRATION_GAP
+  if (isInset && illustration) top -= illustrationSize.value
+  if (box && box.y < marker.y && Math.abs(box.x + box.size / 2 - marker.x) < TOOLTIP_HALF_WIDTH)
+    top = Math.min(top, box.y)
+  return { ...marker, box, illustration, isInset, top }
 })
 
 // 滑鼠：移入顯示、移出隱藏、點擊開詳情。
@@ -82,20 +120,63 @@ function onKeydown(event: KeyboardEvent) {
   }
 }
 
+/** 標點與插圖共用的事件，hover 插圖等於 hover 標點。 */
+function handlersFor(id: string) {
+  return {
+    pointerdown: onPointerDown,
+    pointerenter: (event: PointerEvent) => onPointerEnter(id, event),
+    pointerleave: (event: PointerEvent) => onPointerLeave(id, event),
+    click: (event: MouseEvent) => {
+      event.stopPropagation()
+      onMarkerClick(id)
+    },
+  }
+}
+
+/** 只有標點能取得鍵盤焦點。 */
+function keyboardHandlersFor(id: string) {
+  return {
+    focus: (event: FocusEvent) => onFocus(id, event),
+    blur: () => onBlur(id),
+    keydown: (event: KeyboardEvent) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return
+      event.preventDefault()
+      store.select(id)
+    },
+  }
+}
+
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <div class="relative h-full w-full overflow-hidden">
+  <!-- 海面：中央較亮的淺藍漸層 -->
+  <div
+    class="relative h-full w-full overflow-hidden bg-radial-[at_55%_40%] from-sky-100 via-sky-200 to-sky-300"
+  >
     <!-- 點地圖空白處時收起觸控的 tooltip -->
     <svg
       ref="svg"
-      class="block h-full w-full cursor-grab touch-none bg-slate-100 active:cursor-grabbing dark:bg-slate-900"
+      class="block h-full w-full cursor-grab touch-none active:cursor-grabbing"
       @click="store.pinnedId = null"
     >
       <template v-if="isReady">
         <g :transform="transform.toString()">
+          <path class="graticule" :d="graticule" />
+          <!-- 先畫兩層粗線當海岸（外圈淡藍、內圈白），像貼紙的白邊，再畫陸地與縣界 -->
+          <path
+            v-for="prefecture in mainPaths"
+            :key="`shore-${prefecture.name}`"
+            class="shore"
+            :d="prefecture.d"
+          />
+          <path
+            v-for="prefecture in mainPaths"
+            :key="`coast-${prefecture.name}`"
+            class="coast"
+            :d="prefecture.d"
+          />
           <path
             v-for="prefecture in mainPaths"
             :key="prefecture.name"
@@ -103,19 +184,27 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             :d="prefecture.d"
           />
         </g>
+        <!-- 插圖畫在標點下層，標點永遠露在最上面 -->
+        <HeritageIllustration
+          v-for="item in mainIllustrations"
+          :key="`illustration-${item.id}`"
+          :x="item.x"
+          :y="item.y"
+          :box="item.box"
+          :href="item.href"
+          :category="item.heritage.category"
+          :active="store.activeId === item.id"
+          aria-hidden="true"
+          v-on="handlersFor(item.id)"
+        />
         <HeritageMarker
           v-for="marker in mainMarkers"
           :key="marker.id"
           :x="marker.x"
           :y="marker.y"
           :label="marker.label"
-          @pointerdown="onPointerDown"
-          @pointerenter="onPointerEnter(marker.id, $event)"
-          @pointerleave="onPointerLeave(marker.id, $event)"
-          @click.stop="onMarkerClick(marker.id)"
-          @focus="onFocus(marker.id, $event)"
-          @blur="onBlur(marker.id)"
-          @keydown.enter.space.prevent="store.select(marker.id)"
+          :category="marker.heritage.category"
+          v-on="{ ...handlersFor(marker.id), ...keyboardHandlersFor(marker.id) }"
         />
 
         <!-- 在框內滾動或拖曳時，不要帶動主地圖 -->
@@ -135,6 +224,21 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             :width="inset.rect.width"
             :height="inset.rect.height"
           />
+          <text class="inset-label" :x="inset.label.x" :y="inset.label.y">
+            {{ t(`map.inset.${inset.region}`) }}
+          </text>
+          <path
+            v-for="prefecture in inset.paths"
+            :key="`shore-${prefecture.name}`"
+            class="shore"
+            :d="prefecture.d"
+          />
+          <path
+            v-for="prefecture in inset.paths"
+            :key="`coast-${prefecture.name}`"
+            class="coast"
+            :d="prefecture.d"
+          />
           <path
             v-for="prefecture in inset.paths"
             :key="prefecture.name"
@@ -147,23 +251,32 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             :x="marker.x"
             :y="marker.y"
             :label="marker.label"
-            @pointerdown="onPointerDown"
-            @pointerenter="onPointerEnter(marker.id, $event)"
-            @pointerleave="onPointerLeave(marker.id, $event)"
-            @click.stop="onMarkerClick(marker.id)"
-            @focus="onFocus(marker.id, $event)"
-            @blur="onBlur(marker.id)"
-            @keydown.enter.space.prevent="store.select(marker.id)"
+            :category="marker.heritage.category"
+            v-on="{ ...handlersFor(marker.id), ...keyboardHandlersFor(marker.id) }"
           />
         </g>
 
-        <!-- 把目前的標點再畫一次在最上層，避免被重疊的標點蓋住；只負責顯示，不接收事件 -->
+        <!-- 把目前的標點與插圖再畫一次在最上層，避免被蓋住；只負責顯示，不接收事件 -->
+        <HeritageIllustration
+          v-if="activeMarker?.box && activeMarker.illustration"
+          class="pointer-events-none"
+          :x="activeMarker.x"
+          :y="activeMarker.y"
+          :box="activeMarker.box"
+          :href="activeMarker.illustration"
+          :category="activeMarker.heritage.category"
+          active
+          aria-hidden="true"
+        />
         <HeritageMarker
           v-if="activeMarker"
           class="pointer-events-none"
           :x="activeMarker.x"
           :y="activeMarker.y"
           :label="activeMarker.label"
+          :category="activeMarker.heritage.category"
+          :illustration="activeMarker.isInset ? activeMarker.illustration : undefined"
+          :illustration-size="illustrationSize"
           active
           aria-hidden="true"
           tabindex="-1"
@@ -171,14 +284,21 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       </template>
     </svg>
 
-    <HeritageTooltip
-      v-if="activeMarker"
-      :heritage="activeMarker.heritage"
-      :anchor="activeMarker"
-      :bounds="size"
-      :interactive="store.pinnedId === activeMarker.id"
-      @view-details="store.select(activeMarker.id)"
-    />
+    <Transition
+      enter-active-class="motion-safe:transition motion-safe:duration-150 motion-safe:ease-out"
+      enter-from-class="opacity-0 translate-y-1"
+    >
+      <HeritageTooltip
+        v-if="activeMarker"
+        :key="activeMarker.id"
+        :heritage="activeMarker.heritage"
+        :anchor="activeMarker"
+        :anchor-top="activeMarker.top"
+        :bounds="size"
+        :interactive="store.pinnedId === activeMarker.id"
+        @view-details="store.select(activeMarker.id)"
+      />
+    </Transition>
 
     <HeritageDetailModal :heritage="selectedHeritage" @close="store.selectedId = null" />
   </div>
@@ -188,13 +308,37 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 @reference '../assets/main.css';
 
 /* SVG 的填色、外框與圓角 */
+.graticule {
+  stroke-dasharray: 1 6;
+  stroke-linecap: round;
+  @apply pointer-events-none fill-none stroke-white/70 stroke-[1.5];
+  vector-effect: non-scaling-stroke;
+}
+
 .inset-frame {
-  rx: 6px;
-  @apply fill-slate-200 stroke-slate-500 stroke-[1.5] dark:fill-slate-800 dark:stroke-slate-400;
+  rx: 16px;
+  @apply fill-sky-50/50 stroke-white stroke-2;
+}
+
+.inset-label {
+  dominant-baseline: middle;
+  @apply fill-sky-800 text-xs font-bold tracking-[0.2em] uppercase select-none;
+}
+
+.shore {
+  @apply fill-none stroke-sky-400/40 stroke-[8];
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.coast {
+  @apply fill-none stroke-white stroke-[4];
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
 
 .prefecture {
-  @apply fill-stone-50 stroke-slate-400 stroke-[0.75] dark:fill-slate-700 dark:stroke-slate-500;
+  @apply fill-amber-50 stroke-amber-200 stroke-[0.75];
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
