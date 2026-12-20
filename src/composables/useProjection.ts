@@ -1,5 +1,5 @@
 import { computed, type Ref } from 'vue'
-import { geoBounds, geoMercator, geoPath, type GeoProjection } from 'd3-geo'
+import { geoBounds, geoGraticule, geoMercator, geoPath, type GeoProjection } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import ogasawaraJson from '@/assets/geo/ogasawara-islands.json'
@@ -28,10 +28,19 @@ const RYUKYU_MAX_LONGITUDE = 136
 
 const PADDING_RATIO = 0.04
 
+const GRATICULE = geoGraticule()
+  .extent([
+    [115, 15],
+    [160, 55],
+  ])
+  .step([5, 5])()
+
 /** 插圖框的版面設定，單位是 px。 */
 const INSET_MARGIN = 16
 const INSET_GAP = 8
 const INSET_PADDING = 12
+/** 插圖框頂端留給地名標籤的高度，島嶼畫在標籤下方。 */
+const INSET_LABEL_HEIGHT = 18
 const INSET_MIN_HEIGHT = 110
 const INSET_MAX_HEIGHT = 180
 const INSET_ASPECT_RATIO: Record<InsetRegion, number> = { ryukyu: 1.25, ogasawara: 0.65 }
@@ -155,6 +164,11 @@ function fitMain(size: Size, insets: Record<InsetRegion, Rect>): GeoProjection {
   return fitRegion('main', { x: 0, y: 0, width: size.width, height: insets.ryukyu.y }, padding)
 }
 
+/** 插圖框扣掉頂端標籤區後，剩下用來畫島嶼的範圍。 */
+function belowLabel(rect: Rect): Rect {
+  return { ...rect, y: rect.y + INSET_LABEL_HEIGHT, height: rect.height - INSET_LABEL_HEIGHT }
+}
+
 function toPaths(region: Region, projection: GeoProjection) {
   const path = geoPath(projection)
   return regionFeatures[region].features.map((prefecture) => ({
@@ -171,16 +185,24 @@ export function useProjection(size: Ref<Size>) {
 
   const projections = computed<Record<Region, GeoProjection>>(() => ({
     main: mainProjection.value,
-    ryukyu: fitRegion('ryukyu', insetRects.value.ryukyu, INSET_PADDING),
-    ogasawara: fitRegion('ogasawara', insetRects.value.ogasawara, INSET_PADDING),
+    ryukyu: fitRegion('ryukyu', belowLabel(insetRects.value.ryukyu), INSET_PADDING),
+    ogasawara: fitRegion('ogasawara', belowLabel(insetRects.value.ogasawara), INSET_PADDING),
   }))
 
   const mainPaths = computed(() => toPaths('main', projections.value.main))
+
+  /** 主地圖的經緯線，每 5 度一條，只畫日本周邊。 */
+  const graticule = computed(() => geoPath(projections.value.main)(GRATICULE) ?? '')
 
   const insets = computed(() =>
     (['ryukyu', 'ogasawara'] as const).map((region) => ({
       region,
       rect: insetRects.value[region],
+      /** 地名標籤文字的基線位置。 */
+      label: {
+        x: insetRects.value[region].x + INSET_PADDING,
+        y: insetRects.value[region].y + INSET_PADDING + INSET_LABEL_HEIGHT / 2,
+      },
       paths: toPaths(region, projections.value[region]),
     })),
   )
@@ -190,7 +212,7 @@ export function useProjection(size: Ref<Size>) {
     return projections.value[region]([lng, lat]) ?? [NaN, NaN]
   }
 
-  return { mainProjection, mainPaths, insets, project }
+  return { mainProjection, mainPaths, graticule, insets, project }
 }
 
 const OVERVIEW_WIDTH = 280

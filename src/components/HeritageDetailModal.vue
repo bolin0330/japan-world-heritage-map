@@ -14,8 +14,8 @@ const localize = useLocalizedText()
 const dialog = ref<HTMLDialogElement | null>(null)
 
 const CATEGORY_COLORS: Record<HeritageCategory, string> = {
-  cultural: 'bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300',
-  natural: 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300',
+  cultural: 'text-orange-700 ring-orange-700/30',
+  natural: 'text-emerald-700 ring-emerald-700/30',
 }
 
 const name = computed(() => (props.heritage ? localize(props.heritage.name) : ''))
@@ -90,7 +90,7 @@ onBeforeUnmount(() => lockScroll(false))
   <!-- dialog 本身沒有內距，內容填滿整個框，所以點到 dialog 本身就代表點在遮罩上 -->
   <dialog
     ref="dialog"
-    class="m-auto h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-white text-slate-800 scheme-light backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm sm:h-auto sm:max-h-[calc(100dvh-4rem)] sm:w-[calc(100%-3rem)] sm:max-w-3xl sm:rounded-2xl sm:shadow-2xl dark:bg-slate-900 dark:text-slate-100 dark:scheme-dark"
+    class="m-auto h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-white text-sky-950 scheme-light backdrop:bg-sky-950/50 backdrop:backdrop-blur-sm sm:h-auto sm:max-h-[calc(100dvh-4rem)] sm:w-[calc(100%-3rem)] sm:max-w-3xl sm:rounded-3xl sm:shadow-2xl sm:ring-8 sm:ring-white"
     :aria-label="name"
     @close="onClose"
     @pointerdown="onPointerDown"
@@ -101,7 +101,7 @@ onBeforeUnmount(() => lockScroll(false))
       <div class="sticky top-0 z-10 flex h-0 justify-end">
         <button
           type="button"
-          class="m-3 flex size-10 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md ring-1 ring-slate-900/10 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:bg-slate-800/90 dark:text-slate-200 dark:ring-white/10 dark:hover:bg-slate-800"
+          class="m-3 flex size-10 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md ring-1 ring-slate-900/10 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
           :aria-label="t('heritage.detail.close')"
           @click="dialog?.close()"
         >
@@ -117,19 +117,15 @@ onBeforeUnmount(() => lockScroll(false))
       </div>
 
       <figure v-if="image">
-        <img
-          :src="image.url"
-          :alt="name"
-          class="aspect-video w-full bg-slate-200 object-cover dark:bg-slate-800"
-        />
-        <figcaption class="px-6 pt-2 text-right text-xs text-slate-500 sm:px-8 dark:text-slate-400">
+        <img :src="image.url" :alt="name" class="aspect-video w-full bg-sky-100 object-cover" />
+        <figcaption class="px-6 pt-2 text-right text-xs text-stone-500 sm:px-8">
           {{ t('heritage.detail.photoCredit', { author: image.author, license: image.license }) }}
           ·
           <a
             :href="image.sourceUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="underline underline-offset-2 hover:text-slate-700 dark:hover:text-slate-200"
+            class="underline underline-offset-2 hover:text-slate-700"
           >
             {{ t('heritage.detail.source') }}
           </a>
@@ -140,33 +136,36 @@ onBeforeUnmount(() => lockScroll(false))
         <header class="space-y-2">
           <div class="flex flex-wrap items-center gap-2 text-sm">
             <span
-              class="rounded-full px-2.5 py-0.5 font-medium"
+              class="rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide ring-1"
               :class="CATEGORY_COLORS[heritage.category]"
             >
               {{ t(`heritage.category.${heritage.category}`) }}
             </span>
-            <span class="text-slate-500 dark:text-slate-400">
+            <span class="text-xs tracking-wide text-stone-500">
               {{ t('heritage.inscribedYear', { year: heritage.inscribedYear }) }}
             </span>
           </div>
-          <h2 class="text-2xl font-bold text-balance sm:text-3xl">{{ name }}</h2>
-          <p v-if="japaneseName" lang="ja" class="text-slate-500 dark:text-slate-400">
+          <h2 class="text-2xl font-semibold tracking-wide text-balance sm:text-3xl">{{ name }}</h2>
+          <p v-if="japaneseName" lang="ja" class="text-sm tracking-wider text-stone-500">
             {{ japaneseName }}
           </p>
         </header>
 
         <div class="grid gap-8 md:grid-cols-[1fr_14rem]">
-          <div class="space-y-4 leading-relaxed text-pretty">
+          <div class="space-y-4 leading-loose text-pretty text-slate-700">
             <p v-for="(paragraph, index) in paragraphs" :key="index">{{ paragraph }}</p>
           </div>
 
           <aside class="space-y-6">
             <section>
-              <h3 class="mb-2 text-sm font-semibold text-slate-500 dark:text-slate-400">
+              <h3 class="mb-3 text-xs font-semibold tracking-[0.2em] text-stone-500 uppercase">
                 {{ t('heritage.detail.location') }}
               </h3>
-              <div class="mx-auto max-w-56 rounded-lg bg-slate-100 p-2 dark:bg-slate-800">
+              <div
+                class="mx-auto max-w-56 rounded-2xl bg-radial-[at_55%_40%] from-sky-100 to-sky-300 p-3"
+              >
                 <LocatorMap
+                  :category="heritage.category"
                   :lng="heritage.lng"
                   :lat="heritage.lat"
                   :label="t('heritage.detail.locationLabel', { name })"
@@ -175,13 +174,13 @@ onBeforeUnmount(() => lockScroll(false))
             </section>
 
             <section v-if="heritage.criteria.length > 0">
-              <h3 class="mb-2 text-sm font-semibold text-slate-500 dark:text-slate-400">
+              <h3 class="mb-3 text-xs font-semibold tracking-[0.2em] text-stone-500 uppercase">
                 {{ t('heritage.detail.criteria') }}
               </h3>
               <dl class="space-y-2 text-sm">
                 <div v-for="criterion in heritage.criteria" :key="criterion" class="flex gap-2">
-                  <dt class="w-10 shrink-0 font-mono font-semibold">({{ criterion }})</dt>
-                  <dd class="text-slate-600 dark:text-slate-300">
+                  <dt class="w-10 shrink-0 font-semibold text-stone-500">({{ criterion }})</dt>
+                  <dd class="text-slate-600">
                     {{ describeCriterion(criterion) }}
                   </dd>
                 </div>
@@ -192,7 +191,7 @@ onBeforeUnmount(() => lockScroll(false))
               :href="heritage.unescoUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 text-sm font-medium text-sky-700 underline-offset-2 hover:underline dark:text-sky-400"
+              class="inline-flex items-center gap-1 text-sm font-semibold text-slate-900 underline decoration-orange-400 decoration-2 underline-offset-4 hover:decoration-4"
             >
               {{ t('heritage.detail.unesco') }}
               <span aria-hidden="true">↗</span>
@@ -201,11 +200,11 @@ onBeforeUnmount(() => lockScroll(false))
         </div>
 
         <section v-if="heritage.components.length > 0">
-          <h3 class="mb-3 text-sm font-semibold text-slate-500 dark:text-slate-400">
+          <h3 class="mb-3 text-xs font-semibold tracking-[0.2em] text-stone-500 uppercase">
             {{ t('heritage.detail.components', { count: heritage.components.length }) }}
           </h3>
           <ol
-            class="list-inside list-decimal gap-x-8 text-sm leading-relaxed text-slate-700 marker:text-slate-400 sm:columns-2 dark:text-slate-300"
+            class="list-inside list-decimal gap-x-8 text-sm leading-relaxed text-slate-700 marker:text-stone-400 sm:columns-2"
           >
             <li
               v-for="(component, index) in heritage.components"

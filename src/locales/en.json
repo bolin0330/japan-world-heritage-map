@@ -1,11 +1,19 @@
 {
   "app": {
-    "title": "Japan World Heritage Map"
+    "title": "Japan World Heritage Map",
+    "subtitle": "日本の世界遺産"
   },
   "language": {
     "label": "Language",
     "zh": "中文",
     "en": "English"
+  },
+  "map": {
+    "inset": {
+      "ryukyu": "Okinawa & Amami",
+      "ogasawara": "Ogasawara"
+    },
+    "legend": "Legend"
   },
   "heritage": {
     "category": {

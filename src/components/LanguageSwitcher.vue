@@ -9,7 +9,7 @@ const store = useLocaleStore()
 
 <template>
   <div
-    class="flex rounded-full bg-white/90 p-1 text-sm shadow-md ring-1 ring-slate-900/10 backdrop-blur dark:bg-slate-800/90 dark:ring-white/10"
+    class="flex w-fit rounded-full bg-white/60 p-1 text-xs shadow-sm ring-2 ring-white backdrop-blur"
     role="group"
     :aria-label="t('language.label')"
   >
@@ -20,11 +20,11 @@ const store = useLocaleStore()
       type="button"
       :lang="HTML_LANG[option]"
       :aria-pressed="store.locale === option"
-      class="cursor-pointer rounded-full px-3 py-1 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+      class="cursor-pointer rounded-full px-3.5 py-1 font-semibold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
       :class="
         store.locale === option
-          ? 'bg-slate-800 text-white dark:bg-slate-100 dark:text-slate-900'
-          : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'
+          ? 'bg-sky-600 text-white shadow-sm'
+          : 'text-sky-900/70 hover:text-sky-950'
       "
       @click="store.setLocale(option)"
     >

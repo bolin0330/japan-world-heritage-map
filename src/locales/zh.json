@@ -1,11 +1,19 @@
 {
   "app": {
-    "title": "日本世界遺產地圖"
+    "title": "日本世界遺產地圖",
+    "subtitle": "World Heritage of Japan"
   },
   "language": {
     "label": "語言",
     "zh": "中文",
     "en": "English"
+  },
+  "map": {
+    "inset": {
+      "ryukyu": "沖繩・奄美",
+      "ogasawara": "小笠原"
+    },
+    "legend": "圖例"
   },
   "heritage": {
     "category": {
