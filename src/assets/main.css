@@ -1,1 +1,7 @@
 @import 'tailwindcss';
+
+/* 字型例外：覆寫 Tailwind 預設的 font-sans（使用者同意的唯一例外）。
+   英數字用 Nunito，中日文退回 Noto Sans TC；字型檔由 main.ts 透過 Fontsource 載入。 */
+@theme {
+  --font-sans: 'Nunito Variable', 'Noto Sans TC Variable', ui-sans-serif, system-ui, sans-serif;
+}

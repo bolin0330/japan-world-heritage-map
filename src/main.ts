@@ -1,3 +1,6 @@
+// 英文、數字用 Nunito，中日文自動退回 Noto Sans TC（依 unicode-range 分段載入，只下載用到的字）
+import '@fontsource-variable/nunito'
+import '@fontsource-variable/noto-sans-tc'
 import './assets/main.css'
 
 import { createApp } from 'vue'

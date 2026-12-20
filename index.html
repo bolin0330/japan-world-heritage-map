@@ -2,8 +2,10 @@
 <html lang="zh-Hant">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/jpnicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 只有淺色版，避免瀏覽器把捲軸、表單元件換成深色 -->
+    <meta name="color-scheme" content="light" />
     <title>日本世界遺產地圖</title>
     <meta
       name="description"
@@ -19,7 +21,7 @@
     <!-- <meta property="og:url" content="https://" /> -->
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body class="bg-white text-slate-800 antialiased dark:bg-slate-900 dark:text-slate-100">
+  <body class="bg-stone-100 font-sans text-stone-800 antialiased">
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
