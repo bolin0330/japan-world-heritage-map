@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useHeritageLocation } from '@/composables/useHeritageLocation'
 import { useLocalizedText } from '@/composables/useLocalizedText'
 import type { Size } from '@/composables/useProjection'
 import type { Heritage, HeritageCategory } from '@/types/heritage'
@@ -21,6 +22,7 @@ defineEmits<{ viewDetails: [] }>()
 
 const { t, locale } = useI18n()
 const localize = useLocalizedText()
+const locationOf = useHeritageLocation()
 
 const CATEGORY_COLORS: Record<HeritageCategory, string> = {
   cultural: 'text-orange-700',
@@ -83,10 +85,15 @@ watch(
     <div class="px-3 py-2">
       <p class="text-base leading-snug font-semibold">{{ localize(heritage.name) }}</p>
       <p class="mt-1 flex gap-2 text-xs tracking-wide text-slate-500">
-        <span class="font-semibold" :class="CATEGORY_COLORS[heritage.category]">
+        <span class="shrink-0 font-semibold" :class="CATEGORY_COLORS[heritage.category]">
           {{ t(`heritage.category.${heritage.category}`) }}
         </span>
-        <span>{{ t('heritage.inscribedYear', { year: heritage.inscribedYear }) }}</span>
+        <!-- 跨多個地方時一個地方一行 -->
+        <span>
+          <span v-for="line in locationOf(heritage, 'marker')" :key="line" class="block">{{
+            line
+          }}</span>
+        </span>
       </p>
       <button
         v-if="interactive"

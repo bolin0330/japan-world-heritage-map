@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import LocatorMap from './LocatorMap.vue'
+import { useHeritageLocation } from '@/composables/useHeritageLocation'
 import { useLocalizedText } from '@/composables/useLocalizedText'
 import type { Heritage, HeritageCategory } from '@/types/heritage'
 
@@ -11,6 +12,7 @@ const emit = defineEmits<{ close: [] }>()
 
 const { t, te } = useI18n()
 const localize = useLocalizedText()
+const locationOf = useHeritageLocation()
 const dialog = ref<HTMLDialogElement | null>(null)
 
 const CATEGORY_COLORS: Record<HeritageCategory, string> = {
@@ -158,9 +160,17 @@ onBeforeUnmount(() => lockScroll(false))
 
           <aside class="space-y-6">
             <section>
-              <h3 class="mb-3 text-xs font-semibold tracking-[0.2em] text-stone-500 uppercase">
-                {{ t('heritage.detail.location') }}
-              </h3>
+              <div class="mb-3 flex items-baseline gap-2 text-xs">
+                <h3 class="shrink-0 font-semibold tracking-[0.2em] text-stone-500 uppercase">
+                  {{ t('heritage.detail.location') }}
+                </h3>
+                <!-- 跨多個地方時一個地方一行 -->
+                <p class="text-slate-700">
+                  <span v-for="line in locationOf(heritage, 'all')" :key="line" class="block">
+                    {{ line }}
+                  </span>
+                </p>
+              </div>
               <div
                 class="mx-auto max-w-56 rounded-2xl bg-radial-[at_55%_40%] from-sky-100 to-sky-300 p-3"
               >
