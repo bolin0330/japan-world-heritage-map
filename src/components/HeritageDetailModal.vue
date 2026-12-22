@@ -178,6 +178,8 @@ onBeforeUnmount(() => lockScroll(false))
                   :category="heritage.category"
                   :lng="heritage.lng"
                   :lat="heritage.lat"
+                  :prefectures="heritage.prefectures ?? []"
+                  :region="heritage.region"
                   :label="t('heritage.detail.locationLabel', { name })"
                 />
               </div>

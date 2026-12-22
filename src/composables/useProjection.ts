@@ -5,7 +5,7 @@ import type { GeometryCollection, Topology } from 'topojson-specification'
 import ogasawaraJson from '@/assets/geo/ogasawara-islands.json'
 import okinoshimaJson from '@/assets/geo/okinoshima.json'
 import prefecturesJson from '@/assets/geo/japan-prefectures.json'
-import { REGIONS, type Region } from '@/types/heritage'
+import { REGIONS, type Prefecture, type Region } from '@/types/heritage'
 
 export interface Size {
   width: number
@@ -218,10 +218,46 @@ export function useProjection(size: Ref<Size>) {
 const OVERVIEW_WIDTH = 280
 const OVERVIEW_PADDING = 10
 
+/** 遺產資料的都道府縣代號 → 地圖資料（國土數值資訊 N03_001）裡的縣名。 */
+export const PREFECTURE_GEO_NAMES: Record<Prefecture, string> = {
+  hokkaido: '北海道',
+  aomori: '青森県',
+  iwate: '岩手県',
+  akita: '秋田県',
+  tochigi: '栃木県',
+  gunma: '群馬県',
+  tokyo: '東京都',
+  niigata: '新潟県',
+  toyama: '富山県',
+  yamanashi: '山梨県',
+  gifu: '岐阜県',
+  shizuoka: '静岡県',
+  mie: '三重県',
+  shiga: '滋賀県',
+  kyoto: '京都府',
+  osaka: '大阪府',
+  hyogo: '兵庫県',
+  nara: '奈良県',
+  wakayama: '和歌山県',
+  shimane: '島根県',
+  hiroshima: '広島県',
+  yamaguchi: '山口県',
+  fukuoka: '福岡県',
+  saga: '佐賀県',
+  nagasaki: '長崎県',
+  kumamoto: '熊本県',
+  kagoshima: '鹿児島県',
+  okinawa: '沖縄県',
+}
+
 export interface OverviewMap {
   /** 依陸地範圍算出的 viewBox，寬度固定，高度隨形狀而定。 */
   viewBox: string
-  paths: { key: string; d: string }[]
+  /**
+   * name 是地圖資料裡的縣名，region 是這塊陸地屬於本土、琉球或小笠原，
+   * 用來標出遺產所在的縣市（例如小笠原群島與東京本土同屬東京都，但要分開標）。
+   */
+  paths: { key: string; name: string; region: Region; d: string }[]
   project: (lng: number, lat: number) => [number, number]
 }
 
@@ -237,9 +273,12 @@ export function useOverviewMap(): OverviewMap {
 }
 
 function createOverviewMap(): OverviewMap {
+  const tagged = REGIONS.flatMap((region) =>
+    regionFeatures[region].features.map((prefecture) => ({ region, prefecture })),
+  )
   const all: RegionFeatures = {
     type: 'FeatureCollection',
-    features: REGIONS.flatMap((region) => regionFeatures[region].features),
+    features: tagged.map(({ prefecture }) => prefecture),
   }
   const projection = geoMercator().fitWidth(OVERVIEW_WIDTH, all)
   const path = geoPath(projection)
@@ -252,8 +291,10 @@ function createOverviewMap(): OverviewMap {
       y1 - y0 + OVERVIEW_PADDING * 2,
     ].join(' '),
     // 同一縣可能同時出現在本土與插圖區（例如東京、鹿兒島），所以用索引當 key
-    paths: all.features.map((prefecture, index) => ({
+    paths: tagged.map(({ region, prefecture }, index) => ({
       key: String(index),
+      name: prefecture.properties.name,
+      region,
       d: path(prefecture) ?? '',
     })),
     project: (lng, lat) => projection([lng, lat]) ?? [NaN, NaN],
