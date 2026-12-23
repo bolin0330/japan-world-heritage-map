@@ -62,25 +62,43 @@ const mainIllustrations = computed(() =>
   }),
 )
 
-/** tooltip 的寬度上限是 max-w-64（256px），用一半判斷插圖是否落在 tooltip 底下。 */
-const TOOLTIP_HALF_WIDTH = 128
+/** 標點圖示放大後的半徑，tooltip 要避開，單位 px。 */
+const MARKER_EXTENT = 9
 
-/** 顯示 tooltip 的標點；拖曳到畫面外時不顯示。 */
+/** 顯示 tooltip 的標點；標點與插圖都拖曳到畫面外時不顯示。 */
 const activeMarker = computed(() => {
   const marker = markers.value.find(({ id }) => id === store.activeId)
   if (!marker) return null
-  const isVisible =
-    marker.x >= 0 && marker.y >= 0 && marker.x <= size.value.width && marker.y <= size.value.height
-  if (!isVisible) return null
+  const { width, height } = size.value
   const isInset = marker.heritage.region !== 'main'
   const box = isInset ? undefined : boxes.value.get(marker.id)
   const illustration = marker.heritage.illustration
-  // tooltip 放在標點上方，要避開標點上方的插圖，hover 時插圖才看得到
-  let top = marker.y - ILLUSTRATION_GAP
-  if (isInset && illustration) top -= illustrationSize.value
-  if (box && box.y < marker.y && Math.abs(box.x + box.size / 2 - marker.x) < TOOLTIP_HALF_WIDTH)
+
+  // 標點被拖出畫面時，插圖仍會留在畫面邊緣，hover 插圖也要能看到 tooltip
+  const markerVisible = marker.x >= 0 && marker.y >= 0 && marker.x <= width && marker.y <= height
+  const boxVisible =
+    box && box.x + box.size > 0 && box.y + box.size > 0 && box.x < width && box.y < height
+  if (!markerVisible && !boxVisible) return null
+
+  // tooltip 要避開的範圍：標點加上插圖（框內的插圖畫在標點正上方）
+  let left = marker.x - MARKER_EXTENT
+  let right = marker.x + MARKER_EXTENT
+  let top = marker.y - MARKER_EXTENT
+  let bottom = marker.y + MARKER_EXTENT
+  if (isInset && illustration) {
+    const half = illustrationSize.value / 2
+    left = Math.min(left, marker.x - half)
+    right = Math.max(right, marker.x + half)
+    top = marker.y - ILLUSTRATION_GAP - illustrationSize.value
+  }
+  if (box) {
+    left = Math.min(left, box.x)
+    right = Math.max(right, box.x + box.size)
     top = Math.min(top, box.y)
-  return { ...marker, box, illustration, isInset, top }
+    bottom = Math.max(bottom, box.y + box.size)
+  }
+  const x = markerVisible || !box ? marker.x : box.x + box.size / 2
+  return { ...marker, box, illustration, isInset, anchor: { x, left, right, top, bottom } }
 })
 
 // 滑鼠：移入顯示、移出隱藏、點擊開詳情。
@@ -292,8 +310,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         v-if="activeMarker"
         :key="activeMarker.id"
         :heritage="activeMarker.heritage"
-        :anchor="activeMarker"
-        :anchor-top="activeMarker.top"
+        :anchor="activeMarker.anchor"
+        :obstacles="props.reserved"
         :bounds="size"
         :interactive="store.pinnedId === activeMarker.id"
         @view-details="store.select(activeMarker.id)"

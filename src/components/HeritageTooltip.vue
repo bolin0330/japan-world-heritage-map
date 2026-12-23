@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useElementSize } from '@/composables/useElementSize'
 import { useHeritageLocation } from '@/composables/useHeritageLocation'
 import { useLocalizedText } from '@/composables/useLocalizedText'
-import type { Size } from '@/composables/useProjection'
+import type { Rect, Size } from '@/composables/useProjection'
 import type { Heritage, HeritageCategory } from '@/types/heritage'
 
 const props = defineProps<{
   heritage: Heritage
-  /** 標點在地圖容器內的位置，單位 px。 */
-  anchor: { x: number; y: number }
-  /** 標點上方有插圖時，插圖頂端的 y；tooltip 放在上方時要避開插圖。 */
-  anchorTop?: number
+  /**
+   * tooltip 要避開的範圍（標點加上插圖），在地圖容器內的座標，單位 px。
+   * x 是 tooltip 放在上下方時水平置中的位置，left、right、top、bottom 是範圍的四個邊。
+   */
+  anchor: { x: number; left: number; right: number; top: number; bottom: number }
+  /** 盡量不要蓋住的區域，例如左上角的標題與語言切換鈕；真的放不下才疊在上面。 */
+  obstacles: Rect[]
   /** 地圖容器的大小，用來判斷是否靠近邊緣。 */
   bounds: Size
   /** 觸控時固定顯示，可以點按鈕。 */
@@ -35,17 +39,68 @@ const EDGE_MARGIN = 8
 
 const tooltip = ref<HTMLElement | null>(null)
 const position = ref<{ left: number; top: number } | null>(null)
+/** 照片載入後 tooltip 會變寬，尺寸一變就重新定位，避免超出畫面。 */
+const tooltipSize = useElementSize(tooltip)
 
-// 先畫出來量尺寸，再決定位置：預設在標點上方，上方放不下就翻到下方，左右不超出畫面。
+interface Box {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+
+const overlaps = (a: Box, b: Box) =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+
+// 先畫出來量尺寸，再決定位置：依序試標點與插圖的上方、下方、右側、左側，
+// 選第一個不碰到標題區、也不蓋住插圖的位置；都不行才放上方或下方，疊在標題區上面。
+// 無論如何都不超出畫面。
 function updatePosition() {
   if (!tooltip.value) return
   const { offsetWidth: width, offsetHeight: height } = tooltip.value
-  const { x, y } = props.anchor
-  const top = props.anchorTop ?? y
-  const maxLeft = props.bounds.width - width - EDGE_MARGIN
-  const left = Math.max(EDGE_MARGIN, Math.min(x - width / 2, maxLeft))
-  const fitsAbove = top - GAP - height >= EDGE_MARGIN
-  position.value = { left, top: fitsAbove ? top - GAP - height : y + GAP }
+  const { anchor, bounds } = props
+  const clampLeft = (left: number) =>
+    Math.max(EDGE_MARGIN, Math.min(left, bounds.width - width - EDGE_MARGIN))
+  const clampTop = (top: number) =>
+    Math.max(EDGE_MARGIN, Math.min(top, bounds.height - height - EDGE_MARGIN))
+  const toBox = (left: number, top: number): Box => ({
+    left,
+    top,
+    right: left + width,
+    bottom: top + height,
+  })
+
+  const centerX = anchor.x - width / 2
+  const middleY = (anchor.top + anchor.bottom) / 2 - height / 2
+  const candidates = [
+    { left: centerX, top: anchor.top - GAP - height },
+    { left: centerX, top: anchor.bottom + GAP },
+    { left: anchor.right + GAP, top: middleY },
+    { left: anchor.left - GAP - width, top: middleY },
+  ].map(({ left, top }) => ({ left: clampLeft(left), top: clampTop(top) }))
+
+  const blocked = props.obstacles.map(({ x, y, width: w, height: h }) => ({
+    left: x,
+    top: y,
+    right: x + w,
+    bottom: y + h,
+  }))
+  const fits = ({ left, top }: { left: number; top: number }) => {
+    const box = toBox(left, top)
+    return !overlaps(box, anchor) && !blocked.some((obstacle) => overlaps(box, obstacle))
+  }
+  const fallback = () => {
+    // 上下都放不下時，放在空間較大的一側
+    const above = anchor.top - GAP - height
+    const below = anchor.bottom + GAP
+    if (above >= EDGE_MARGIN) return candidates[0]!
+    if (below <= bounds.height - height - EDGE_MARGIN) return candidates[1]!
+    return {
+      left: clampLeft(centerX),
+      top: clampTop(anchor.top > bounds.height - anchor.bottom ? above : below),
+    }
+  }
+  position.value = candidates.find(fits) ?? fallback()
 }
 
 onMounted(updatePosition)
@@ -54,10 +109,14 @@ watch(
   () => [
     props.heritage.id,
     props.anchor.x,
-    props.anchor.y,
-    props.anchorTop,
+    props.anchor.left,
+    props.anchor.right,
+    props.anchor.top,
+    props.anchor.bottom,
+    props.obstacles,
     props.bounds,
     locale.value,
+    tooltipSize.value,
   ],
   updatePosition,
   {
@@ -69,7 +128,7 @@ watch(
 <template>
   <div
     ref="tooltip"
-    class="absolute w-max max-w-64 overflow-hidden rounded-2xl bg-white text-sky-950 shadow-xl ring-4 ring-white"
+    class="absolute z-10 w-max max-w-64 overflow-hidden rounded-2xl bg-white text-sky-950 shadow-xl ring-4 ring-white"
     :class="interactive ? 'pointer-events-auto' : 'pointer-events-none'"
     role="tooltip"
     :style="
