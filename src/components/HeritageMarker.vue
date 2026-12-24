@@ -13,6 +13,8 @@ defineProps<{
   /** 插圖的邊長，單位 px。 */
   illustrationSize?: number
   active?: boolean
+  /** 有值時播放開場的彈出動畫，數字是延遲的毫秒數。 */
+  introDelay?: number
 }>()
 </script>
 
@@ -40,11 +42,25 @@ defineProps<{
       preserveAspectRatio="xMidYMax meet"
     />
 
-    <!-- 選中時的柔光外圈 -->
-    <circle v-if="active" class="glow" />
+    <!-- 選中時從標點往外擴散三圈波紋（Voice Ring），一圈接一圈 -->
+    <template v-if="active">
+      <circle v-for="n in 3" :key="n" class="wave" :class="`wave-${n}`" />
+      <circle class="glow" />
+    </template>
     <!-- 文化遺產：圓形；自然遺產：山形三角 -->
-    <circle v-if="category === 'cultural'" class="shape" />
-    <path v-else class="shape" :d="NATURAL_MARKER_PATH" />
+    <circle
+      v-if="category === 'cultural'"
+      class="shape"
+      :class="{ intro: introDelay !== undefined }"
+      :style="introDelay === undefined ? undefined : { animationDelay: `${introDelay}ms` }"
+    />
+    <path
+      v-else
+      class="shape"
+      :class="{ intro: introDelay !== undefined }"
+      :style="introDelay === undefined ? undefined : { animationDelay: `${introDelay}ms` }"
+      :d="NATURAL_MARKER_PATH"
+    />
   </g>
 </template>
 
@@ -100,6 +116,55 @@ circle.shape {
 
 .natural .glow {
   @apply fill-emerald-400/30 stroke-white;
+}
+
+/* Voice Ring：圓圈放大並淡出；線寬不跟著放大 */
+.wave {
+  r: 8px;
+  transform-box: fill-box;
+  transform-origin: center;
+  vector-effect: non-scaling-stroke;
+  @apply pointer-events-none fill-none stroke-2 opacity-0 motion-safe:animate-[wave_1.8s_ease-out_infinite];
+}
+
+/* 三圈錯開出發；延遲沒有對應的 Tailwind class */
+.wave-2 {
+  animation-delay: 600ms;
+}
+
+.wave-3 {
+  animation-delay: 1200ms;
+}
+
+.cultural .wave {
+  @apply stroke-orange-400;
+}
+
+.natural .wave {
+  @apply stroke-emerald-400;
+}
+
+@keyframes wave {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+/* 開場：標點從小彈出；backwards 讓延遲期間維持隱藏 */
+.shape.intro {
+  @apply motion-safe:animate-[intro-pop_450ms_cubic-bezier(0.34,1.56,0.64,1)_backwards];
+}
+
+@keyframes intro-pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
 }
 
 @keyframes pop {

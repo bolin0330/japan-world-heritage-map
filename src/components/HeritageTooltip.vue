@@ -28,6 +28,12 @@ const { t, locale } = useI18n()
 const localize = useLocalizedText()
 const locationOf = useHeritageLocation()
 
+/** 邊框光束的顏色，與分類一致。 */
+const BEAM_COLORS: Record<HeritageCategory, string> = {
+  cultural: 'via-orange-400 via-85%',
+  natural: 'via-emerald-400 via-85%',
+}
+
 const CATEGORY_COLORS: Record<HeritageCategory, string> = {
   cultural: 'text-orange-700',
   natural: 'text-emerald-700',
@@ -128,40 +134,48 @@ watch(
 <template>
   <div
     ref="tooltip"
-    class="absolute z-10 w-max max-w-64 overflow-hidden rounded-2xl bg-white text-sky-950 shadow-xl ring-4 ring-white"
+    class="absolute z-10 w-max max-w-64 overflow-hidden rounded-3xl bg-white p-1 text-sky-950 shadow-xl"
     :class="interactive ? 'pointer-events-auto' : 'pointer-events-none'"
     role="tooltip"
     :style="
       position ? { left: `${position.left}px`, top: `${position.top}px` } : { visibility: 'hidden' }
     "
   >
-    <img
-      v-if="heritage.images[0]"
-      class="block h-30 w-full rounded-xl object-cover"
-      :src="heritage.images[0].thumbnailUrl ?? heritage.images[0].url"
-      :alt="localize(heritage.name)"
+    <!-- Border Beam：一塊旋轉的錐形漸層墊在內容底下，只從 4px 的白邊露出來，看起來像光沿著邊框繞圈 -->
+    <div
+      class="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[250%] -translate-1/2 bg-conic from-transparent from-65% to-transparent to-95% motion-safe:animate-[spin_3s_linear_infinite]"
+      :class="BEAM_COLORS[heritage.category]"
+      aria-hidden="true"
     />
-    <div class="px-3 py-2">
-      <p class="text-base leading-snug font-semibold">{{ localize(heritage.name) }}</p>
-      <p class="mt-1 flex gap-2 text-xs tracking-wide text-slate-500">
-        <span class="shrink-0 font-semibold" :class="CATEGORY_COLORS[heritage.category]">
-          {{ t(`heritage.category.${heritage.category}`) }}
-        </span>
-        <!-- 跨多個地方時一個地方一行 -->
-        <span>
-          <span v-for="line in locationOf(heritage, 'marker')" :key="line" class="block">{{
-            line
-          }}</span>
-        </span>
-      </p>
-      <button
-        v-if="interactive"
-        class="mt-2.5 cursor-pointer rounded-full bg-sky-600 px-3.5 py-1 text-xs font-bold tracking-wide text-white hover:bg-sky-700"
-        type="button"
-        @click="$emit('viewDetails')"
-      >
-        {{ t('heritage.viewDetails') }}
-      </button>
+    <div class="relative overflow-hidden rounded-2xl bg-white">
+      <img
+        v-if="heritage.images[0]"
+        class="block h-30 w-full rounded-xl object-cover"
+        :src="heritage.images[0].thumbnailUrl ?? heritage.images[0].url"
+        :alt="localize(heritage.name)"
+      />
+      <div class="px-3 py-2">
+        <p class="text-base leading-snug font-semibold">{{ localize(heritage.name) }}</p>
+        <p class="mt-1 flex gap-2 text-xs tracking-wide text-slate-500">
+          <span class="shrink-0 font-semibold" :class="CATEGORY_COLORS[heritage.category]">
+            {{ t(`heritage.category.${heritage.category}`) }}
+          </span>
+          <!-- 跨多個地方時一個地方一行 -->
+          <span>
+            <span v-for="line in locationOf(heritage, 'marker')" :key="line" class="block">{{
+              line
+            }}</span>
+          </span>
+        </p>
+        <button
+          v-if="interactive"
+          class="mt-2.5 cursor-pointer rounded-full bg-sky-600 px-3.5 py-1 text-xs font-bold tracking-wide text-white hover:bg-sky-700"
+          type="button"
+          @click="$emit('viewDetails')"
+        >
+          {{ t('heritage.viewDetails') }}
+        </button>
+      </div>
     </div>
   </div>
 </template>

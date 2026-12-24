@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import HeritageDetailModal from './HeritageDetailModal.vue'
 import HeritageIllustration from './HeritageIllustration.vue'
 import HeritageMarker from './HeritageMarker.vue'
 import HeritageTooltip from './HeritageTooltip.vue'
+import SeaBackground from './SeaBackground.vue'
 import { useElementSize } from '@/composables/useElementSize'
 import { useHeritages } from '@/composables/useHeritages'
 import { ILLUSTRATION_GAP, useIllustrationLayout } from '@/composables/useIllustrationLayout'
 import { useLocalizedText } from '@/composables/useLocalizedText'
 import { useMapZoom } from '@/composables/useMapZoom'
 import { useProjection, type Rect } from '@/composables/useProjection'
+import { isWebGLAvailable } from '@/composables/useShaderCanvas'
 import { useHeritageStore } from '@/stores/heritage'
 
 const props = withDefaults(
@@ -34,6 +36,9 @@ const { t } = useI18n()
 const selectedHeritage = computed(
   () => heritages.value.find(({ id }) => id === store.selectedId) ?? null,
 )
+
+/** 支援 WebGL 時，海面用 shader 畫；不支援時退回外層的 CSS 漸層。 */
+const hasWebGL = isWebGLAvailable()
 
 const isReady = computed(() => size.value.width > 0 && size.value.height > 0)
 
@@ -138,6 +143,30 @@ function onKeydown(event: KeyboardEvent) {
   }
 }
 
+// 開場動畫：先畫海岸線，再由北到南一個個彈出遺產。
+// 遺產資料從 Firestore 讀取，到的時間不固定，所以收到資料的那一刻才排定每一筆的延遲，之後不再變動
+//（延遲一變，CSS 動畫可能會重播）。
+// 總長約 2.1 秒：海岸描線 0.7 秒 + 27 個遺產每個間隔 0.035 秒 + 最後一個彈出 0.5 秒
+const INTRO_MAP_DURATION = 700
+const INTRO_STAGGER = 35
+const mountedAt = performance.now()
+const introDelays = ref(new Map<string, number>())
+
+// 海岸線平常用 non-scaling-stroke 讓線寬不隨縮放改變，但這會讓 pathLength 失效、描線變成碎虛線，
+// 所以只在開場描線時關掉（開場時還沒縮放，線寬一樣），畫完就恢復。
+const isDrawingCoast = ref(true)
+watch(isReady, (ready) => {
+  if (ready) setTimeout(() => (isDrawingCoast.value = false), INTRO_MAP_DURATION)
+})
+watch(heritages, (all) => {
+  if (introDelays.value.size > 0 || all.length === 0) return
+  const start = Math.max(0, INTRO_MAP_DURATION - (performance.now() - mountedAt))
+  const northToSouth = [...all].sort((a, b) => b.lat - a.lat)
+  introDelays.value = new Map(
+    northToSouth.map(({ id }, index) => [id, start + index * INTRO_STAGGER]),
+  )
+})
+
 /** 標點與插圖共用的事件，hover 插圖等於 hover 標點。 */
 function handlersFor(id: string) {
   return {
@@ -173,10 +202,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   <div
     class="relative h-full w-full overflow-hidden bg-radial-[at_55%_40%] from-sky-100 via-sky-200 to-sky-300"
   >
-    <!-- 點地圖空白處時收起觸控的 tooltip -->
+    <!-- WebGL 海面：底色與外層的漸層相同，再加上流動的光紋；不支援 WebGL 時只看到外層漸層 -->
+    <SeaBackground v-if="hasWebGL" :transform="transform" />
+
+    <!-- 點地圖空白處時收起觸控的 tooltip；relative 讓 SVG 疊在海面 canvas 上面 -->
     <svg
       ref="svg"
-      class="block h-full w-full cursor-grab touch-none active:cursor-grabbing"
+      class="relative block h-full w-full cursor-grab touch-none active:cursor-grabbing"
       @click="store.pinnedId = null"
     >
       <template v-if="isReady">
@@ -187,12 +219,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             v-for="prefecture in mainPaths"
             :key="`shore-${prefecture.name}`"
             class="shore"
+            :class="{ drawing: isDrawingCoast }"
+            pathLength="1"
             :d="prefecture.d"
           />
           <path
             v-for="prefecture in mainPaths"
             :key="`coast-${prefecture.name}`"
             class="coast"
+            :class="{ drawing: isDrawingCoast }"
+            pathLength="1"
             :d="prefecture.d"
           />
           <path
@@ -212,6 +248,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           :href="item.href"
           :category="item.heritage.category"
           :active="store.activeId === item.id"
+          :intro-delay="introDelays.get(item.id)"
           aria-hidden="true"
           v-on="handlersFor(item.id)"
         />
@@ -222,6 +259,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           :y="marker.y"
           :label="marker.label"
           :category="marker.heritage.category"
+          :intro-delay="introDelays.get(marker.id)"
           v-on="{ ...handlersFor(marker.id), ...keyboardHandlersFor(marker.id) }"
         />
 
@@ -229,7 +267,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         <g
           v-for="inset in insets"
           :key="inset.region"
-          class="cursor-default"
+          class="inset cursor-default"
           @wheel.stop.prevent
           @mousedown.stop
           @dblclick.stop
@@ -249,12 +287,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             v-for="prefecture in inset.paths"
             :key="`shore-${prefecture.name}`"
             class="shore"
+            :class="{ drawing: isDrawingCoast }"
+            pathLength="1"
             :d="prefecture.d"
           />
           <path
             v-for="prefecture in inset.paths"
             :key="`coast-${prefecture.name}`"
             class="coast"
+            :class="{ drawing: isDrawingCoast }"
+            pathLength="1"
             :d="prefecture.d"
           />
           <path
@@ -270,6 +312,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             :y="marker.y"
             :label="marker.label"
             :category="marker.heritage.category"
+            :intro-delay="introDelays.get(marker.id)"
             v-on="{ ...handlersFor(marker.id), ...keyboardHandlersFor(marker.id) }"
           />
         </g>
@@ -284,6 +327,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           :href="activeMarker.illustration"
           :category="activeMarker.heritage.category"
           active
+          shine
           aria-hidden="true"
         />
         <HeritageMarker
@@ -341,6 +385,34 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 .inset-label {
   dominant-baseline: middle;
   @apply fill-sky-800 text-xs font-bold tracking-[0.2em] uppercase select-none;
+}
+
+/* 開場：海岸線用描線的方式畫出來，陸地與插圖框隨後淡入 */
+.shore.drawing,
+.coast.drawing {
+  vector-effect: none;
+  stroke-dasharray: 1;
+  @apply motion-safe:animate-[draw-coast_700ms_ease-in-out_backwards];
+}
+
+.prefecture {
+  @apply motion-safe:animate-[intro-fade_400ms_ease-out_300ms_backwards];
+}
+
+.inset {
+  @apply motion-safe:animate-[intro-fade_400ms_ease-out_400ms_backwards];
+}
+
+@keyframes draw-coast {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 .shore {
