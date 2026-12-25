@@ -42,7 +42,8 @@ const reserved = computed(() => {
         >
           {{ t('app.title') }}
         </h1>
-        <div class="mt-3 h-1 w-12 rounded-full bg-orange-400" />
+        <!-- 標題下的線與標題同寬；Tiffany 藍是經使用者同意的色票例外（Tailwind 預設沒有這個色） -->
+        <div class="mt-3 h-1 w-full rounded-full bg-[#28C8C8]" />
       </div>
       <LanguageSwitcher class="pointer-events-auto" />
       <MapLegend />

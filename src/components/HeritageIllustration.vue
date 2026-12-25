@@ -15,6 +15,8 @@ const props = defineProps<{
   shine?: boolean
   /** 有值時播放開場的彈出動畫，數字是延遲的毫秒數。 */
   introDelay?: number
+  /** 不畫引線；沖繩、小笠原框內的插圖緊貼在標點正上方，不需要引線。 */
+  hideLeader?: boolean
 }>()
 
 // 光澤只畫在插圖不透明的部分，用插圖本身當遮罩；每張插圖要有自己的 id
@@ -54,7 +56,15 @@ const leader = computed(() => {
 <template>
   <!-- 插圖只是標點的延伸，hover／點擊事件由外層綁定，與標點連動 -->
   <g class="cursor-pointer" :class="[category, { active, intro: introDelay !== undefined }]">
-    <line class="leader" :x1="x" :y1="y" :x2="leader.x2" :y2="leader.y2" :style="introStyle" />
+    <line
+      v-if="!hideLeader"
+      class="leader"
+      :x1="x"
+      :y1="y"
+      :x2="leader.x2"
+      :y2="leader.y2"
+      :style="introStyle"
+    />
     <!-- 插圖與光澤包在一起，hover 放大時一起縮放 -->
     <!-- 光澤層比插圖大，放大的基準點要明確指定在插圖中心，不能用整組的範圍 -->
     <g

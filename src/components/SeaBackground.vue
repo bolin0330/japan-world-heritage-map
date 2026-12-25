@@ -57,16 +57,22 @@ void main() {
   // 水平方向拉長（x 縮小、y 放大），閃光就會是一道道橫向的細線
   vec2 q = p * vec2(0.6, 3.2);
   // 輕微的波浪起伏，讓細線不是死板的直線
-  q.y += 0.6 * noise(p * 0.5 + vec2(t * 0.4, 0.0));
+  q.y += 0.9 * noise(p * 0.5 + vec2(t * 0.4, 0.0));
   float n = 0.6 * noise(q + vec2(t, 0.0)) + 0.4 * noise(q * 2.1 - vec2(t * 1.3, t * 0.2) + 3.7);
-  // 只留下最亮的峰值，變成零星的閃光
-  float glint = smoothstep(0.7, 0.92, n);
+  // 只留下較亮的部分變成閃光，最亮的峰值再多一點亮點，看起來會閃
+  float glint = smoothstep(0.62, 0.88, n);
+  float sparkle = smoothstep(0.84, 0.94, n);
+  // 最暗的部分稍微壓深，和閃光形成對比
+  float trough = smoothstep(0.35, 0.15, n);
 
   // 大範圍、很慢的明暗起伏
   float swell = noise(p * 0.1 + t * 0.2);
+  // 海水的深色（Tailwind sky-500）
+  const vec3 SKY_500 = vec3(0.0, 0.651, 0.957);
 
-  // 波光很淡，只是讓海面有一點光澤，不要搶走插圖的焦點
-  color += glint * 0.06 + (swell - 0.5) * 0.025;
+  // 波光明顯但不刺眼，不要搶走插圖的焦點
+  color += glint * 0.1 + sparkle * 0.08 + (swell - 0.5) * 0.04;
+  color = mix(color, SKY_500, trough * 0.06);
   gl_FragColor = vec4(color, 1.0);
 }
 `

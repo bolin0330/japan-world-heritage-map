@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { NATURAL_MARKER_PATH } from './markerShape'
-import { ILLUSTRATION_GAP } from '@/composables/useIllustrationLayout'
 import type { HeritageCategory } from '@/types/heritage'
 
 defineProps<{
@@ -8,10 +7,6 @@ defineProps<{
   y: number
   label: string
   category: HeritageCategory
-  /** 有值時在標點正上方顯示插圖（沖繩、小笠原框內 hover 時用）。 */
-  illustration?: string
-  /** 插圖的邊長，單位 px。 */
-  illustrationSize?: number
   active?: boolean
   /** 有值時播放開場的彈出動畫，數字是延遲的毫秒數。 */
   introDelay?: number
@@ -30,17 +25,6 @@ defineProps<{
   >
     <!-- 比標點大的透明範圍，手指比較容易點到 -->
     <circle class="hit-area" />
-
-    <image
-      v-if="illustration && illustrationSize"
-      class="illustration"
-      :href="illustration"
-      :x="-illustrationSize / 2"
-      :y="-illustrationSize - ILLUSTRATION_GAP"
-      :width="illustrationSize"
-      :height="illustrationSize"
-      preserveAspectRatio="xMidYMax meet"
-    />
 
     <!-- 選中時從標點往外擴散三圈波紋（Voice Ring），一圈接一圈 -->
     <template v-if="active">
@@ -82,13 +66,6 @@ circle.shape {
   transform-origin: center;
   @apply pointer-events-none stroke-white stroke-2 drop-shadow-sm motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out;
   stroke-linejoin: round;
-}
-
-/* 插圖以底部為基準彈出來 */
-.illustration {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  @apply pointer-events-none drop-shadow-md motion-safe:animate-[pop_250ms_ease-out];
 }
 
 .cultural .shape {
@@ -163,13 +140,6 @@ circle.shape {
 @keyframes intro-pop {
   from {
     transform: scale(0);
-    opacity: 0;
-  }
-}
-
-@keyframes pop {
-  from {
-    transform: scale(0.6);
     opacity: 0;
   }
 }

@@ -202,6 +202,8 @@ export function useProjection(size: Ref<Size>) {
       label: {
         x: insetRects.value[region].x + INSET_PADDING,
         y: insetRects.value[region].y + INSET_PADDING + INSET_LABEL_HEIGHT / 2,
+        /** 標籤可用的寬度（框寬扣掉左右內距），文字太長時要縮小。 */
+        maxWidth: insetRects.value[region].width - INSET_PADDING * 2,
       },
       paths: toPaths(region, projections.value[region]),
     })),

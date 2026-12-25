@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import HeritageDetailModal from './HeritageDetailModal.vue'
 import HeritageIllustration from './HeritageIllustration.vue'
@@ -30,7 +30,7 @@ const { heritages } = useHeritages()
 const { transform } = useMapZoom(svg, size, mainProjection)
 const store = useHeritageStore()
 const localize = useLocalizedText()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 /** 詳情 Modal 顯示的遺產，由 store.selectedId 決定。 */
 const selectedHeritage = computed(
@@ -91,10 +91,13 @@ const activeMarker = computed(() => {
   let top = marker.y - MARKER_EXTENT
   let bottom = marker.y + MARKER_EXTENT
   if (isInset && illustration) {
-    const half = illustrationSize.value / 2
+    // hover 時插圖以中心放大 1.2 倍（見 HeritageIllustration 的 .active），範圍要跟著算大
+    const size = illustrationSize.value
+    const half = (size * 1.2) / 2
+    const centerY = marker.y - ILLUSTRATION_GAP - size / 2
     left = Math.min(left, marker.x - half)
     right = Math.max(right, marker.x + half)
-    top = marker.y - ILLUSTRATION_GAP - illustrationSize.value
+    top = centerY - half
   }
   if (box) {
     left = Math.min(left, box.x)
@@ -103,7 +106,23 @@ const activeMarker = computed(() => {
     bottom = Math.max(bottom, box.y + box.size)
   }
   const x = markerVisible || !box ? marker.x : box.x + box.size / 2
-  return { ...marker, box, illustration, isInset, anchor: { x, left, right, top, bottom } }
+  // 框內的插圖沒有排版位置，固定畫在標點正上方
+  const insetBox =
+    isInset && illustration
+      ? {
+          x: marker.x - illustrationSize.value / 2,
+          y: marker.y - ILLUSTRATION_GAP - illustrationSize.value,
+          size: illustrationSize.value,
+        }
+      : undefined
+  return {
+    ...marker,
+    box,
+    insetBox,
+    illustration,
+    isInset,
+    anchor: { x, left, right, top, bottom },
+  }
 })
 
 // 滑鼠：移入顯示、移出隱藏、點擊開詳情。
@@ -166,6 +185,27 @@ watch(heritages, (all) => {
     northToSouth.map(({ id }, index) => [id, start + index * INTRO_STAGGER]),
   )
 })
+
+// 插圖框的地名標籤：英文（例如 OGASAWARA）在窄框裡會超出邊框，
+// 畫出來後量實際寬度，超出時以標籤左端為基準等比例縮小到剛好放得下。
+// v-for 的 ref 陣列不保證順序，所以用函式 ref 依框的順序存放
+const insetLabelElements: SVGTextElement[] = []
+const insetLabelScales = ref<number[]>([])
+function measureInsetLabels() {
+  insetLabelScales.value = insets.value.map(({ label }, index) => {
+    const width = insetLabelElements[index]?.getComputedTextLength() ?? 0
+    return width > label.maxWidth ? label.maxWidth / width : 1
+  })
+}
+watch([insets, locale], () => nextTick(measureInsetLabels))
+// 字型載入後寬度會變
+onMounted(() => document.fonts.ready.then(measureInsetLabels))
+
+/** 縮小標籤時以左端為基準，位置不動。 */
+function insetLabelTransform(index: number, { x, y }: { x: number; y: number }) {
+  const scale = insetLabelScales.value[index] ?? 1
+  return scale === 1 ? undefined : `translate(${x} ${y}) scale(${scale}) translate(${-x} ${-y})`
+}
 
 /** 標點與插圖共用的事件，hover 插圖等於 hover 標點。 */
 function handlersFor(id: string) {
@@ -265,7 +305,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
         <!-- 在框內滾動或拖曳時，不要帶動主地圖 -->
         <g
-          v-for="inset in insets"
+          v-for="(inset, index) in insets"
           :key="inset.region"
           class="inset cursor-default"
           @wheel.stop.prevent
@@ -280,7 +320,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             :width="inset.rect.width"
             :height="inset.rect.height"
           />
-          <text class="inset-label" :x="inset.label.x" :y="inset.label.y">
+          <text
+            :ref="(element) => (insetLabelElements[index] = element as SVGTextElement)"
+            class="inset-label"
+            :x="inset.label.x"
+            :y="inset.label.y"
+            :transform="insetLabelTransform(index, inset.label)"
+          >
             {{ t(`map.inset.${inset.region}`) }}
           </text>
           <path
@@ -330,6 +376,20 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           shine
           aria-hidden="true"
         />
+        <!-- 沖繩、小笠原框內的插圖平常不顯示，hover 時才畫在標點正上方，一樣加上光澤 -->
+        <HeritageIllustration
+          v-if="activeMarker?.insetBox && activeMarker.illustration"
+          class="pointer-events-none"
+          :x="activeMarker.x"
+          :y="activeMarker.y"
+          :box="activeMarker.insetBox"
+          :href="activeMarker.illustration"
+          :category="activeMarker.heritage.category"
+          active
+          shine
+          hide-leader
+          aria-hidden="true"
+        />
         <HeritageMarker
           v-if="activeMarker"
           class="pointer-events-none"
@@ -337,8 +397,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           :y="activeMarker.y"
           :label="activeMarker.label"
           :category="activeMarker.heritage.category"
-          :illustration="activeMarker.isInset ? activeMarker.illustration : undefined"
-          :illustration-size="illustrationSize"
           active
           aria-hidden="true"
           tabindex="-1"
