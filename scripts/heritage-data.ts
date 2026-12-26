@@ -36,16 +36,15 @@ export const heritageData: Heritage[] = [
     inscribedYear: 2005,
     criteria: ['ix', 'x'],
     components: [],
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:140829_Track_Near_Furepe_Falls_Shiretoko_Hokkaido_Japan00s3.jpg
+    // 圖片來源（羅臼岳，下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:140828_Mount_Rausu_Shiretoko_Hokkaido_Japan01s3.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/140829_Track_Near_Furepe_Falls_Shiretoko_Hokkaido_Japan00s3.jpg/1280px-140829_Track_Near_Furepe_Falls_Shiretoko_Hokkaido_Japan00s3.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/140829_Track_Near_Furepe_Falls_Shiretoko_Hokkaido_Japan00s3.jpg/500px-140829_Track_Near_Furepe_Falls_Shiretoko_Hokkaido_Japan00s3.jpg',
+        url: '/photos/shiretoko.webp',
+        thumbnailUrl: '/photos/shiretoko-thumb.webp',
         author: '663highland',
         license: 'CC BY 2.5',
         sourceUrl:
-          'https://commons.wikimedia.org/wiki/File:140829_Track_Near_Furepe_Falls_Shiretoko_Hokkaido_Japan00s3.jpg',
+          'https://commons.wikimedia.org/wiki/File:140828_Mount_Rausu_Shiretoko_Hokkaido_Japan01s3.jpg',
       },
     ],
     // 插圖：使用者提供的 public/japan_world_heritage/25_Shiretoko.png，縮成 192px WebP
@@ -75,12 +74,11 @@ export const heritageData: Heritage[] = [
     inscribedYear: 1993,
     criteria: ['ix'],
     components: [],
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Sirakami_santi.JPG
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Sirakami_santi.JPG
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Sirakami_santi.JPG/1280px-Sirakami_santi.JPG',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Sirakami_santi.JPG/500px-Sirakami_santi.JPG',
+        url: '/photos/shirakami-sanchi.webp',
+        thumbnailUrl: '/photos/shirakami-sanchi-thumb.webp',
         author: 'らんで',
         license: 'CC BY-SA 3.0',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sirakami_santi.JPG',
@@ -144,12 +142,11 @@ export const heritageData: Heritage[] = [
       { zh: '本願寺（西本願寺）', en: 'Hongan-ji (Nishi Hongan-ji)', ja: '本願寺（西本願寺）' },
       { zh: '二條城', en: 'Nijo-jo', ja: '二条城' },
     ],
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Kinkakuji_2004-09-21.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Kinkakuji_2004-09-21.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Kinkakuji_2004-09-21.jpg/1280px-Kinkakuji_2004-09-21.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Kinkakuji_2004-09-21.jpg/500px-Kinkakuji_2004-09-21.jpg',
+        url: '/photos/kyoto.webp',
+        thumbnailUrl: '/photos/kyoto-thumb.webp',
         author: 'Keith Pomakis',
         license: 'CC BY-SA 2.5',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kinkakuji_2004-09-21.jpg',
@@ -182,12 +179,11 @@ export const heritageData: Heritage[] = [
     inscribedYear: 1993,
     criteria: ['i', 'iv'],
     components: [],
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Himeji_castle_in_may_2015.jpg/1280px-Himeji_castle_in_may_2015.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Himeji_castle_in_may_2015.jpg/500px-Himeji_castle_in_may_2015.jpg',
+        url: '/photos/himeji-jo.webp',
+        thumbnailUrl: '/photos/himeji-jo-thumb.webp',
         author: 'Nikos Kitsakis',
         license: 'CC BY-SA 4.0',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg',
@@ -250,15 +246,15 @@ export const heritageData: Heritage[] = [
       { zh: '龜虎古墳', en: 'Kitora Mounded Tomb', ja: 'キトラ古墳' },
       { zh: '高松塚古墳', en: 'Takamatsuzuka Mounded Tomb', ja: '高松塚古墳' },
     ],
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Takamat1.jpg
+    // 圖片來源（春の飛鳥寺（油菜花與櫻花），下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:%E6%98%A5%E3%81%AE%E9%A3%9B%E9%B3%A5%E5%AF%BA.jpg
     images: [
       {
-        url: 'https://upload.wikimedia.org/wikipedia/commons/5/55/Takamat1.jpg',
-        thumbnailUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Takamat1.jpg/500px-Takamat1.jpg',
-        author: 'Unknown author',
-        license: 'Public domain',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Takamat1.jpg',
+        url: '/photos/asuka-fujiwara.webp',
+        thumbnailUrl: '/photos/asuka-fujiwara-thumb.webp',
+        author: 'Indiana jo',
+        license: 'CC BY-SA 4.0',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:%E6%98%A5%E3%81%AE%E9%A3%9B%E9%B3%A5%E5%AF%BA.jpg',
       },
     ],
     // 插圖：使用者提供的 public/japan_world_heritage/22_Asuka-Fujiwara.png，縮成 192px WebP
@@ -295,12 +291,11 @@ export const heritageData: Heritage[] = [
       ['法隆寺', 'Horyu-ji', '法隆寺'],
       ['法起寺', 'Hokki-ji', '法起寺'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Horyu-ji10s3200.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Horyu-ji10s3200.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Horyu-ji10s3200.jpg/1280px-Horyu-ji10s3200.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Horyu-ji10s3200.jpg/500px-Horyu-ji10s3200.jpg',
+        url: '/photos/horyu-ji.webp',
+        thumbnailUrl: '/photos/horyu-ji-thumb.webp',
         author: '663highland',
         license: 'CC BY 2.5',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Horyu-ji10s3200.jpg',
@@ -333,15 +328,14 @@ export const heritageData: Heritage[] = [
     inscribedYear: 1993,
     criteria: ['vii', 'ix'],
     components: [],
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Jomon_Sugi_07.jpg
+    // 圖片來源（白谷雲水峽苔蘚森林，下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Yaku-Island_Shiratani-Unsui-Gorge.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Jomon_Sugi_07.jpg/1280px-Jomon_Sugi_07.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Jomon_Sugi_07.jpg/500px-Jomon_Sugi_07.jpg',
-        author: 'Σ64',
-        license: 'CC BY 3.0',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jomon_Sugi_07.jpg',
+        url: '/photos/yakushima.webp',
+        thumbnailUrl: '/photos/yakushima-thumb.webp',
+        author: 'MaedaAkihiko',
+        license: 'CC0',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Yaku-Island_Shiratani-Unsui-Gorge.jpg',
       },
     ],
     // 插圖：使用者提供的 public/japan_world_heritage/23_Yakushima.png，縮成 192px WebP
@@ -381,12 +375,11 @@ export const heritageData: Heritage[] = [
       ['平村相倉地區', 'Ainokura, Taira', '平村相倉地区'],
       ['上平村菅沼地區', 'Suganuma, Kamitaira', '上平村菅沼地区'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-g%C5%8D,_Gifu,_Japan.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-g%C5%8D,_Gifu,_Japan.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Ogi_Shirakawa-g%C5%8D%2C_Gifu%2C_Japan.jpg/1280px-Ogi_Shirakawa-g%C5%8D%2C_Gifu%2C_Japan.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Ogi_Shirakawa-g%C5%8D%2C_Gifu%2C_Japan.jpg/500px-Ogi_Shirakawa-g%C5%8D%2C_Gifu%2C_Japan.jpg',
+        url: '/photos/shirakawa-go-gokayama.webp',
+        thumbnailUrl: '/photos/shirakawa-go-gokayama-thumb.webp',
         author: '663highland',
         license: 'CC BY 2.5',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-g%C5%8D,_Gifu,_Japan.jpg',
@@ -423,12 +416,11 @@ export const heritageData: Heritage[] = [
     inscribedYear: 1996,
     criteria: ['vi'],
     components: [],
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Genbaku_Dome04-r.JPG
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Genbaku_Dome04-r.JPG
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Genbaku_Dome04-r.JPG/1280px-Genbaku_Dome04-r.JPG',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Genbaku_Dome04-r.JPG/500px-Genbaku_Dome04-r.JPG',
+        url: '/photos/hiroshima-peace-memorial.webp',
+        thumbnailUrl: '/photos/hiroshima-peace-memorial-thumb.webp',
         author: 'Oilstreet',
         license: 'CC BY 2.5',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Genbaku_Dome04-r.JPG',
@@ -461,12 +453,11 @@ export const heritageData: Heritage[] = [
     inscribedYear: 1996,
     criteria: ['i', 'ii', 'iv', 'vi'],
     components: [],
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E4%B8%8A%E3%81%AA%E3%82%8B%E5%8E%B3%E5%B3%B6%E7%A5%9E%E7%A4%BE%E3%81%AE%E9%B3%A5%E5%B1%85.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E4%B8%8A%E3%81%AA%E3%82%8B%E5%8E%B3%E5%B3%B6%E7%A5%9E%E7%A4%BE%E3%81%AE%E9%B3%A5%E5%B1%85.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/%E6%B5%B7%E4%B8%8A%E3%81%AA%E3%82%8B%E5%8E%B3%E5%B3%B6%E7%A5%9E%E7%A4%BE%E3%81%AE%E9%B3%A5%E5%B1%85.jpg/1280px-%E6%B5%B7%E4%B8%8A%E3%81%AA%E3%82%8B%E5%8E%B3%E5%B3%B6%E7%A5%9E%E7%A4%BE%E3%81%AE%E9%B3%A5%E5%B1%85.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/%E6%B5%B7%E4%B8%8A%E3%81%AA%E3%82%8B%E5%8E%B3%E5%B3%B6%E7%A5%9E%E7%A4%BE%E3%81%AE%E9%B3%A5%E5%B1%85.jpg/500px-%E6%B5%B7%E4%B8%8A%E3%81%AA%E3%82%8B%E5%8E%B3%E5%B3%B6%E7%A5%9E%E7%A4%BE%E3%81%AE%E9%B3%A5%E5%B1%85.jpg',
+        url: '/photos/itsukushima.webp',
+        thumbnailUrl: '/photos/itsukushima-thumb.webp',
         author: '加茂川の民2',
         license: 'CC0',
         sourceUrl:
@@ -514,16 +505,14 @@ export const heritageData: Heritage[] = [
       ['唐招提寺', 'Toshodai-ji', '唐招提寺'],
       ['平城宮跡', 'Nara Palace Site', '平城宮跡'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:20100716_Nara_Todaiji_Golden_Hall_2285.jpg
+    // 圖片來源（東大寺金堂，下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:T%C5%8Ddai-ji_Kon-d%C5%8D.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/20100716_Nara_Todaiji_Golden_Hall_2285.jpg/1280px-20100716_Nara_Todaiji_Golden_Hall_2285.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/20100716_Nara_Todaiji_Golden_Hall_2285.jpg/500px-20100716_Nara_Todaiji_Golden_Hall_2285.jpg',
-        author: 'Jakub Hałun',
-        license: 'CC BY-SA 4.0',
-        sourceUrl:
-          'https://commons.wikimedia.org/wiki/File:20100716_Nara_Todaiji_Golden_Hall_2285.jpg',
+        url: '/photos/nara.webp',
+        thumbnailUrl: '/photos/nara-thumb.webp',
+        author: 'Wiiii',
+        license: 'CC BY-SA 3.0',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:T%C5%8Ddai-ji_Kon-d%C5%8D.jpg',
       },
     ],
     // 插圖：使用者提供的 public/japan_world_heritage/04_Todai-ji_Nara.png，縮成 192px WebP
@@ -560,12 +549,11 @@ export const heritageData: Heritage[] = [
       ['輪王寺', 'Rinno-ji', '輪王寺'],
       ['日光山內', 'Nikko Sannai', '日光山内'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Nikko_toshogu_shrine.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Nikko_toshogu_shrine.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Nikko_toshogu_shrine.jpg/1280px-Nikko_toshogu_shrine.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Nikko_toshogu_shrine.jpg/500px-Nikko_toshogu_shrine.jpg',
+        url: '/photos/nikko.webp',
+        thumbnailUrl: '/photos/nikko-thumb.webp',
         author: 'Koichi Sato',
         license: 'CC BY-SA 4.0',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Nikko_toshogu_shrine.jpg',
@@ -613,15 +601,14 @@ export const heritageData: Heritage[] = [
       ['識名園', 'Shikinaen', '識名園'],
       ['齋場御嶽', 'Sefa-utaki', '斎場御嶽'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Naha_Shuri_Castle16s5s3200.jpg
+    // 圖片來源（首里城，下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Naha_Okinawa_Japan_Shuri-Castle-01.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Naha_Shuri_Castle16s5s3200.jpg/1280px-Naha_Shuri_Castle16s5s3200.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Naha_Shuri_Castle16s5s3200.jpg/500px-Naha_Shuri_Castle16s5s3200.jpg',
-        author: '663highland',
-        license: 'CC BY 2.5',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Naha_Shuri_Castle16s5s3200.jpg',
+        url: '/photos/ryukyu-gusuku.webp',
+        thumbnailUrl: '/photos/ryukyu-gusuku-thumb.webp',
+        author: 'CEphoto, Uwe Aranas',
+        license: 'CC BY-SA 3.0',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Naha_Okinawa_Japan_Shuri-Castle-01.jpg',
       },
     ],
     // 插圖：使用者提供的 public/japan_world_heritage/09_Shuri_Castle_Ryukyu_Gusuku.png，縮成 192px WebP
@@ -681,12 +668,11 @@ export const heritageData: Heritage[] = [
       ['熊野參拜道伊勢路', 'Kumano Sankeimichi Iseji', '熊野参詣道伊勢路'],
       ['高野參拜道', 'Koya Sankeimichi', '高野参詣道'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Danjogaran_Koyasan12n3200.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Danjogaran_Koyasan12n3200.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Danjogaran_Koyasan12n3200.jpg/1280px-Danjogaran_Koyasan12n3200.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Danjogaran_Koyasan12n3200.jpg/500px-Danjogaran_Koyasan12n3200.jpg',
+        url: '/photos/kii-mountain-range.webp',
+        thumbnailUrl: '/photos/kii-mountain-range-thumb.webp',
         author: '663highland',
         license: 'CC BY 2.5',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Danjogaran_Koyasan12n3200.jpg',
@@ -743,12 +729,11 @@ export const heritageData: Heritage[] = [
       ['沖泊', 'Okidomari', '沖泊'],
       ['溫泉津', 'Yunotsu', '温泉津'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Shimizudani_Refinery_Ruins_at_Iwami_Ginzan_Silver_Mine_001.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Shimizudani_Refinery_Ruins_at_Iwami_Ginzan_Silver_Mine_001.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Shimizudani_Refinery_Ruins_at_Iwami_Ginzan_Silver_Mine_001.jpg/1280px-Shimizudani_Refinery_Ruins_at_Iwami_Ginzan_Silver_Mine_001.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Shimizudani_Refinery_Ruins_at_Iwami_Ginzan_Silver_Mine_001.jpg/500px-Shimizudani_Refinery_Ruins_at_Iwami_Ginzan_Silver_Mine_001.jpg',
+        url: '/photos/iwami-ginzan.webp',
+        thumbnailUrl: '/photos/iwami-ginzan-thumb.webp',
         author: 'Naokijp',
         license: 'CC BY-SA 4.0',
         sourceUrl:
@@ -794,16 +779,15 @@ export const heritageData: Heritage[] = [
       ['無量光院跡', 'Muryoko-in Site', '無量光院跡'],
       ['金雞山', 'Mount Kinkeisan', '金鶏山'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:230728_Motsuji_Hiraizumi_Iwate_pref_Japan04s3.jpg
+    // 圖片來源（中尊寺，下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:230728_Chusonji_Hiraizumi_Iwate_pref_Japan01s3.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/230728_Motsuji_Hiraizumi_Iwate_pref_Japan04s3.jpg/1280px-230728_Motsuji_Hiraizumi_Iwate_pref_Japan04s3.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/230728_Motsuji_Hiraizumi_Iwate_pref_Japan04s3.jpg/500px-230728_Motsuji_Hiraizumi_Iwate_pref_Japan04s3.jpg',
+        url: '/photos/hiraizumi.webp',
+        thumbnailUrl: '/photos/hiraizumi-thumb.webp',
         author: '663highland',
         license: 'CC BY-SA 4.0',
         sourceUrl:
-          'https://commons.wikimedia.org/wiki/File:230728_Motsuji_Hiraizumi_Iwate_pref_Japan04s3.jpg',
+          'https://commons.wikimedia.org/wiki/File:230728_Chusonji_Hiraizumi_Iwate_pref_Japan01s3.jpg',
       },
     ],
     // 插圖：使用者提供的 public/japan_world_heritage/12_Hiraizumi_Chuson-ji.png，縮成 192px WebP
@@ -833,15 +817,15 @@ export const heritageData: Heritage[] = [
     inscribedYear: 2011,
     criteria: ['ix'],
     components: [],
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Chichijima-retto.png
+    // 圖片來源（南島・扇池，下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Oogi-ike_,_minami-jima_island_-_panoramio.jpg
     images: [
       {
-        url: 'https://upload.wikimedia.org/wikipedia/commons/5/57/Chichijima-retto.png',
-        thumbnailUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Chichijima-retto.png/500px-Chichijima-retto.png',
-        author: 'Unknown',
-        license: 'Public domain',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chichijima-retto.png',
+        url: '/photos/ogasawara.webp',
+        thumbnailUrl: '/photos/ogasawara-thumb.webp',
+        author: 'Kaz Ish',
+        license: 'CC BY-SA 3.0',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Oogi-ike_,_minami-jima_island_-_panoramio.jpg',
       },
     ],
     // 插圖：使用者提供的 public/japan_world_heritage/26_Ogasawara_Islands.png，縮成 192px WebP
@@ -911,12 +895,11 @@ export const heritageData: Heritage[] = [
       ['白絲瀑布', 'Shiraito no Taki', '白糸ノ滝'],
       ['三保松原', 'Mihonomatsubara', '三保松原'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg/1280px-View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg/500px-View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg',
+        url: '/photos/fujisan.webp',
+        thumbnailUrl: '/photos/fujisan-thumb.webp',
         author: 'Suicasmo',
         license: 'CC BY-SA 4.0',
         sourceUrl:
@@ -960,12 +943,11 @@ export const heritageData: Heritage[] = [
       ['高山社跡', 'Takayama-sha Sericulture School', '高山社跡'],
       ['荒船風穴', 'Arafune Cold Storage', '荒船風穴'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:%E5%AF%8C%E5%B2%A1%E8%A3%BD%E7%B3%B8%E5%A0%B4%E3%83%BB%E7%B9%B0%E7%B3%B8%E5%A0%B4.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:%E5%AF%8C%E5%B2%A1%E8%A3%BD%E7%B3%B8%E5%A0%B4%E3%83%BB%E7%B9%B0%E7%B3%B8%E5%A0%B4.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/%E5%AF%8C%E5%B2%A1%E8%A3%BD%E7%B3%B8%E5%A0%B4%E3%83%BB%E7%B9%B0%E7%B3%B8%E5%A0%B4.jpg/1280px-%E5%AF%8C%E5%B2%A1%E8%A3%BD%E7%B3%B8%E5%A0%B4%E3%83%BB%E7%B9%B0%E7%B3%B8%E5%A0%B4.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/%E5%AF%8C%E5%B2%A1%E8%A3%BD%E7%B3%B8%E5%A0%B4%E3%83%BB%E7%B9%B0%E7%B3%B8%E5%A0%B4.jpg/500px-%E5%AF%8C%E5%B2%A1%E8%A3%BD%E7%B3%B8%E5%A0%B4%E3%83%BB%E7%B9%B0%E7%B3%B8%E5%A0%B4.jpg',
+        url: '/photos/tomioka-silk-mill.webp',
+        thumbnailUrl: '/photos/tomioka-silk-mill-thumb.webp',
         author: 'yellow bird woodstock from JAPAN',
         license: 'CC BY-SA 2.0',
         sourceUrl:
@@ -1042,12 +1024,11 @@ export const heritageData: Heritage[] = [
       ['官營八幡製鐵所', 'The Imperial Steel Works, Japan', '官営八幡製鐵所'],
       ['遠賀川水源地幫浦室', 'Onga River Pumping Station', '遠賀川水源地ポンプ室'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Battle-Ship_Island_Nagasaki_Japan.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Battle-Ship_Island_Nagasaki_Japan.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Battle-Ship_Island_Nagasaki_Japan.jpg/1280px-Battle-Ship_Island_Nagasaki_Japan.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Battle-Ship_Island_Nagasaki_Japan.jpg/500px-Battle-Ship_Island_Nagasaki_Japan.jpg',
+        url: '/photos/meiji-industrial-revolution.webp',
+        thumbnailUrl: '/photos/meiji-industrial-revolution-thumb.webp',
         author: 'kntrty',
         license: 'CC BY 2.0',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Battle-Ship_Island_Nagasaki_Japan.jpg',
@@ -1087,12 +1068,11 @@ export const heritageData: Heritage[] = [
     components: toComponents([
       ['國立西洋美術館', 'National Museum of Western Art', '国立西洋美術館'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:National_museum_of_western_art05s3200.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:National_museum_of_western_art05s3200.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/National_museum_of_western_art05s3200.jpg/1280px-National_museum_of_western_art05s3200.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/National_museum_of_western_art05s3200.jpg/500px-National_museum_of_western_art05s3200.jpg',
+        url: '/photos/le-corbusier.webp',
+        thumbnailUrl: '/photos/le-corbusier-thumb.webp',
         author: '663highland',
         license: 'CC BY-SA 4.0',
         sourceUrl:
@@ -1141,12 +1121,11 @@ export const heritageData: Heritage[] = [
       ['宗像大社邊津宮', 'Hetsu-miya, Munakata Taisha', '宗像大社辺津宮'],
       ['新原・奴山古墳群', 'Shimbaru-Nuyama Mounded Tomb Group', '新原・奴山古墳群'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Honden_of_Munakata_Grand_Shrine_(Hetsu_Shrine).JPG
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Honden_of_Munakata_Grand_Shrine_(Hetsu_Shrine).JPG
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Honden_of_Munakata_Grand_Shrine_%28Hetsu_Shrine%29.JPG/1280px-Honden_of_Munakata_Grand_Shrine_%28Hetsu_Shrine%29.JPG',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Honden_of_Munakata_Grand_Shrine_%28Hetsu_Shrine%29.JPG/500px-Honden_of_Munakata_Grand_Shrine_%28Hetsu_Shrine%29.JPG',
+        url: '/photos/okinoshima.webp',
+        thumbnailUrl: '/photos/okinoshima-thumb.webp',
         author: 'そらみみ (Soramimi)',
         license: 'CC BY-SA 4.0',
         sourceUrl:
@@ -1210,12 +1189,11 @@ export const heritageData: Heritage[] = [
       ],
       ['大浦天主堂', 'Oura Cathedral', '大浦天主堂'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_Oura.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_Oura.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_Oura.jpg/1280px-Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_Oura.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_Oura.jpg/500px-Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_Oura.jpg',
+        url: '/photos/hidden-christian-sites.webp',
+        thumbnailUrl: '/photos/hidden-christian-sites-thumb.webp',
         author: '©Nagasaki Prefecture',
         license: 'CC BY-SA 4.0',
         sourceUrl:
@@ -1305,12 +1283,11 @@ export const heritageData: Heritage[] = [
       ['峯塚古墳', 'Minegazuka Kofun', '峯ヶ塚古墳'],
       ['白鳥陵古墳', 'Hakucho-ryo Kofun', '白鳥陵古墳'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Mozu_Kofun_Group_Aerial_photograph_2007.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Mozu_Kofun_Group_Aerial_photograph_2007.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Mozu_Kofun_Group_Aerial_photograph_2007.jpg/1280px-Mozu_Kofun_Group_Aerial_photograph_2007.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Mozu_Kofun_Group_Aerial_photograph_2007.jpg/500px-Mozu_Kofun_Group_Aerial_photograph_2007.jpg',
+        url: '/photos/mozu-furuichi.webp',
+        thumbnailUrl: '/photos/mozu-furuichi-thumb.webp',
         author: '国土地理院',
         license: 'Attribution',
         sourceUrl:
@@ -1353,12 +1330,11 @@ export const heritageData: Heritage[] = [
       ['沖繩島北部', 'Northern part of Okinawa Island', '沖縄島北部'],
       ['西表島', 'Iriomote Island', '西表島'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Amami_beach.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Amami_beach.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Amami_beach.jpg/1280px-Amami_beach.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Amami_beach.jpg/500px-Amami_beach.jpg',
+        url: '/photos/amami-okinawa.webp',
+        thumbnailUrl: '/photos/amami-okinawa-thumb.webp',
         author: 'TANAKA Juuyoh (田中十洋)',
         license: 'CC BY 2.0',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Amami_beach.jpg',
@@ -1415,12 +1391,11 @@ export const heritageData: Heritage[] = [
       ['大森勝山遺跡', 'Omori Katsuyama Stone Circle', '大森勝山遺跡'],
       ['是川石器時代遺跡', 'Korekawa Site', '是川石器時代遺跡'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:140913_Sannai-Maruyama_site_Aomori_Japan01bs6bs6.jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:140913_Sannai-Maruyama_site_Aomori_Japan01bs6bs6.jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/140913_Sannai-Maruyama_site_Aomori_Japan01bs6bs6.jpg/1280px-140913_Sannai-Maruyama_site_Aomori_Japan01bs6bs6.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/140913_Sannai-Maruyama_site_Aomori_Japan01bs6bs6.jpg/500px-140913_Sannai-Maruyama_site_Aomori_Japan01bs6bs6.jpg',
+        url: '/photos/jomon.webp',
+        thumbnailUrl: '/photos/jomon-thumb.webp',
         author: '663highland',
         license: 'CC BY 2.5',
         sourceUrl:
@@ -1460,12 +1435,11 @@ export const heritageData: Heritage[] = [
       ['相川金銀山', 'Aikawa Gold and Silver Mine Area', '相川金銀山'],
       ['鶴子銀山', 'Tsurushi Silver Mine', '鶴子銀山'],
     ]),
-    // 圖片來源：https://commons.wikimedia.org/wiki/File:Dohyu_no_Warito_ac_(3).jpg
+    // 圖片來源（下載後縮成 WebP 放在 public/photos/）：https://commons.wikimedia.org/wiki/File:Dohyu_no_Warito_ac_(3).jpg
     images: [
       {
-        url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Dohyu_no_Warito_ac_%283%29.jpg/1280px-Dohyu_no_Warito_ac_%283%29.jpg',
-        thumbnailUrl:
-          'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Dohyu_no_Warito_ac_%283%29.jpg/500px-Dohyu_no_Warito_ac_%283%29.jpg',
+        url: '/photos/sado-gold-mines.webp',
+        thumbnailUrl: '/photos/sado-gold-mines-thumb.webp',
         author: 'Asturio Cantabrio',
         license: 'CC BY-SA 4.0',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dohyu_no_Warito_ac_(3).jpg',
